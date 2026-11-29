@@ -8,12 +8,36 @@ on:
   schedule:
     - cron: '23 8 * * *'
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: nexx-supply
+  cancel-in-progress: false
 jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - name: Validate finalized Solana balances
-        run: python3 scripts/check_supply.py
+      - uses: actions/checkout@v5
+      - name: Validate finalized Solana balances and update JSON
+        run: |
+          set -e
+          python3 scripts/check_supply.py > /tmp/nexx-balances.json
+          cat /tmp/nexx-balances.json
+          python3 - <<'PY'
+          import json
+          from decimal import Decimal
+          from pathlib import Path
+          data = json.loads(Path('/tmp/nexx-balances.json').read_text())
+          supply = Decimal(data['candidateCirculatingSupply'])
+          assert 0 <= supply <= Decimal(data['totalSupply'])
+          Path('api/circulating-supply.json').write_text('{"circulatingSupply":'+format(supply,'f')+'}\n')
+          PY
+      - name: Save changed supply
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add api/circulating-supply.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update NEXX circulating supply estimate"
+            git push
+          fi
