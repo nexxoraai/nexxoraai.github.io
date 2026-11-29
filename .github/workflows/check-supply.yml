@@ -1,0 +1,19 @@
+name: Validate NEXX supply
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/check_supply.py
+      - .github/workflows/check-supply.yml
+  schedule:
+    - cron: '23 8 * * *'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate finalized Solana balances
+        run: python3 scripts/check_supply.py
