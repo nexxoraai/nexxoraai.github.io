@@ -38,6 +38,7 @@ section{max-width:1150px;margin:auto;padding:55px 24px}
 .links a{color:#91dfff;border:1px solid #344359;padding:10px 20px;border-radius:8px;text-decoration:none}
 footer{text-align:center;border-top:1px solid #203047;padding:35px 20px;color:#8494ab;font-size:13px}
 .hero{padding:36px 20px 60px;background:radial-gradient(ellipse at top,#211449,transparent 75%)} .hero-banner{display:block;width:min(1200px,100%);height:auto;margin:0 auto 32px;border-radius:18px;border:1px solid #394b82;box-shadow:0 0 40px #6337c43b} .hero h1{font-size:clamp(34px,6vw,65px)} .card{background:linear-gradient(145deg,#121d32,#141025);border-color:#34416b} .card:hover{border-color:#42d9ff} .btn,button{background:linear-gradient(110deg,#42d9ff,#a78bfa)} .agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;margin-top:24px}.agent{padding:18px 10px;text-align:center;border:1px solid #394b82;border-radius:12px;background:#11182c}.agent b{display:block;color:#42d9ff;font-size:23px}.agent span{font-size:13px;color:#c0cce0}@media(max-width:600px){nav{padding:16px}nav a{display:inline-block;margin-bottom:8px}.hero{padding:20px 12px 35px}.hero-banner{border-radius:8px}section{padding:32px 16px}.grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.card{padding:16px}.number{font-size:27px}.legend{min-width:0;width:100%}}
+.market-frame{width:100%;height:650px;border:1px solid #394b82;border-radius:16px;background:#101827;display:block}@media(max-width:600px){.market-frame{height:540px;border-radius:10px}}
 </style>
 <link rel="icon" type="image/png" href="file_00000000e61081f4912858a59328b66f.png">
 <link rel="apple-touch-icon" href="file_00000000e61081f4912858a59328b66f.png">
@@ -48,6 +49,7 @@ footer{text-align:center;border-top:1px solid #203047;padding:35px 20px;color:#8
 <div class="brand" style="display:flex;align-items:center;gap:12px"><img src="file_00000000e61081f4912858a59328b66f.png" alt="NEXXORA AI logo" width="56" height="56" style="object-fit:contain;border-radius:50%"> <span style="color:#fff">NE<span>XX</span>ORA AI</span></div>
 <div>
 <a href="#technology">Technology</a>
+<a href="#live-market" data-ru="Рынок NEXX">Live Market</a>
 <a href="#tokenomics">Tokenomics</a>
 <a href="#security">Security</a>
 <a href="#audit" data-ru="Проверка">Audit results</a>
@@ -71,6 +73,13 @@ footer{text-align:center;border-top:1px solid #203047;padding:35px 20px;color:#8
 <div class="card"><div class="number">2/3</div><div>Multisig treasury</div></div>
 </div>
 <p class="small">*Project snapshot: November 26, 2026. Not live market data.</p>
+</section>
+
+<section id="live-market">
+<h2 data-ru="Рынок NEXX в реальном времени">NEXX Live Market</h2>
+<p data-ru="График NEXX/SOL и рыночные данные от DEX Screener. Низкая ликвидность может привести к значительному изменению цены.">NEXX/SOL chart and market data powered by DEX Screener. Low liquidity may cause significant price impact.</p>
+<iframe class="market-frame" title="NEXX/SOL live market chart" src="https://dexscreener.com/solana/eednodxrynxaqpnwnvmbtrzg8g8sq5bkqtdhh5or8bht?embed=1&amp;theme=dark&amp;trades=0&amp;info=0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<div class="links"><a href="https://dexscreener.com/solana/eednodxrynxaqpnwnvmbtrzg8g8sq5bkqtdhh5or8bht" target="_blank" rel="noopener noreferrer" data-ru="Открыть DEX Screener">Open DEX Screener</a></div>
 </section>
 
 <section id="technology">
