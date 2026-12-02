@@ -28,7 +28,7 @@ section{max-width:1150px;margin:auto;padding:55px 24px}
 .number{font-size:34px;font-weight:bold;color:#42d9ff}
 .small{font-size:13px;color:#94a6bf}
 .tokenomics{display:flex;align-items:center;justify-content:center;gap:45px;flex-wrap:wrap}
-.donut{width:250px;height:250px;border-radius:50%;background:conic-gradient(#42d9ff 0% 40%,#3988ff 40% 60%,#13c9a1 60% 75%,#a78bfa 75% 85%,#eab308 85% 95%,#ec4899 95%);display:grid;place-items:center}
+.donut{width:250px;height:250px;border-radius:50%;background:conic-gradient(#42d9ff 0% 40%,#13c9a1 40% 55%,#a78bfa 55% 65%,#3988ff 65% 80%,#64748b 80% 100%);display:grid;place-items:center}
 .donut div{background:#070b14;width:170px;height:170px;border-radius:50%;display:grid;place-content:center;text-align:center;font-size:30px;font-weight:bold}
 .legend{min-width:270px}
 .item{display:flex;justify-content:space-between;gap:20px;padding:10px;border-bottom:1px solid #203047}
@@ -50,7 +50,7 @@ footer{text-align:center;border-top:1px solid #203047;padding:35px 20px;color:#8
 <div>
 <a href="#technology">Technology</a>
 <a href="#live-market" data-ru="Рынок NEXX">Live Market</a>
-<a href="#tokenomics">Tokenomics</a>
+<a href="#tokenomics" data-ru="Токеномика">Tokenomics</a>
 <a href="#security">Security</a>
 <a href="#audit" data-ru="Проверка">Audit results</a>
 <button onclick="language()">EN / RU</button>
@@ -68,11 +68,11 @@ footer{text-align:center;border-top:1px solid #203047;padding:35px 20px;color:#8
 <section>
 <div class="grid">
 <div class="card"><div class="number">100M</div><div>Total NEXX supply</div></div>
-<div class="card"><div class="number">40M</div><div>Reported long-term locked NEXX</div></div>
+<div class="card"><div class="number">80M / 80%</div><div data-ru="NEXX заблокировано на 2 декабря 2026 г.">NEXX locked as of Dec 2, 2026</div></div>
 <div class="card"><div class="number">95.03%</div><div>LP tokens locked*</div></div>
 <div class="card"><div class="number">2/3</div><div>Multisig treasury</div></div>
 </div>
-<p class="small">*Project snapshot: November 26, 2026. Not live market data.</p>
+<p class="small">*LP snapshot: November 26, 2026. NEXX vesting snapshot: December 2, 2026. Not live data.</p>
 </section>
 
 <section id="live-market">
@@ -94,28 +94,20 @@ footer{text-align:center;border-top:1px solid #203047;padding:35px 20px;color:#8
 
 <section><h2 data-ru="10 исследовательских агентов">10 Research Agents</h2><p data-ru="Предлагаемая архитектура системы в разработке.">Proposed research architecture under development.</p><div class="agents"><div class="agent"><b>01</b><span data-ru="Ценовые уровни">Price levels</span></div><div class="agent"><b>02</b><span data-ru="Математические шаги">Mathematical steps</span></div><div class="agent"><b>03</b><span data-ru="Повторяющиеся модели">Recurring patterns</span></div><div class="agent"><b>04</b><span data-ru="Структуры свечей">Candle structures</span></div><div class="agent"><b>05</b><span data-ru="Историческое сравнение">Historical comparison</span></div><div class="agent"><b>06</b><span data-ru="Качество данных">Data quality</span></div><div class="agent"><b>07</b><span data-ru="Ценовые последовательности">Price sequences</span></div><div class="agent"><b>08</b><span data-ru="Контекст рынка">Market context</span></div><div class="agent"><b>09</b><span data-ru="Проверка прогнозов">Forecast testing</span></div><div class="agent"><b>10</b><span data-ru="Обобщение исследований">Research synthesis</span></div></div></section>
 <section id="tokenomics">
-<h2>NEXX Tokenomics</h2>
-<p>Planned allocation of 100,000,000 NEXX.</p>
-<div class="tokenomics">
-<div class="donut"><div>100M<span class="small">NEXX</span></div></div>
-<div class="legend">
-<div class="item"><span><i class="dot" style="background:#42d9ff"></i>Long-term reserve</span><b>40%</b></div>
-<div class="item"><span><i class="dot" style="background:#3988ff"></i>Project treasury</span><b>20%</b></div>
-<div class="item"><span><i class="dot" style="background:#13c9a1"></i>AI development</span><b>15%</b></div>
-<div class="item"><span><i class="dot" style="background:#a78bfa"></i>Founders fund</span><b>10%</b></div>
-<div class="item"><span><i class="dot" style="background:#eab308"></i>Community</span><b>10%</b></div>
-<div class="item"><span><i class="dot" style="background:#ec4899"></i>Market liquidity</span><b>5%</b></div>
-</div>
-</div>
-<p class="small">Allocation targets are not a statement of current wallet balances or available liquidity.</p>
+<h2 data-ru="Токеномика NEXX">NEXX Tokenomics</h2>
+<p data-ru="Снимок Jupiter Lock от 2 декабря 2026 года: 80 000 000 из 100 000 000 NEXX заблокированы в четырёх контрактах; разблокировано и получено 0%.">Jupiter Lock snapshot, December 2, 2026: 80,000,000 of 100,000,000 NEXX locked across four contracts; 0% unlocked and claimed.</p>
+<div class="tokenomics"><div class="donut" role="img" aria-label="80 percent locked, 20 percent outside these locks"><div>80%<span class="small" data-ru="Заблокировано">Locked</span></div></div><div class="legend"><div class="item"><span><i class="dot" style="background:#42d9ff"></i><span data-ru="Долгосрочный резерв">Long-term reserve</span></span><b>40%</b></div><div class="item"><span><i class="dot" style="background:#13c9a1"></i><span data-ru="Фонд развития">Development fund</span></span><b>15%</b></div><div class="item"><span><i class="dot" style="background:#a78bfa"></i><span data-ru="Фонд основателей">Founders fund</span></span><b>10%</b></div><div class="item"><span><i class="dot" style="background:#3988ff"></i><span data-ru="Стратегический резерв">Strategic treasury reserve</span></span><b>15%</b></div><div class="item"><span><i class="dot" style="background:#64748b"></i><span data-ru="Вне этих четырёх контрактов">Not locked in these four contracts</span></span><b>20%</b></div></div></div>
+<h3 data-ru="График разблокировки">Vesting schedule</h3><div class="grid"><div class="card" style="border-top:3px solid #42d9ff"><div class="number">40M NEXX</div><h3 data-ru="Долгосрочный резерв">Long-term reserve</h3><p data-ru="25 ноября 2031 — 40 млн единовременно">25 Nov 2031 — 40M at cliff</p></div><div class="card" style="border-top:3px solid #13c9a1"><div class="number">15M NEXX</div><h3 data-ru="Фонд развития">Development fund</h3><p data-ru="625 000 ежемесячно; с 27 декабря 2026 до 26 ноября 2028">625,000 monthly; first Dec 27, 2026; ends Nov 26, 2028</p></div><div class="card" style="border-top:3px solid #a78bfa"><div class="number">10M NEXX</div><h3 data-ru="Фонд основателей">Founders fund</h3><p data-ru="625 000 ежеквартально; с 26 февраля 2027 до 26 ноября 2030">625,000 quarterly; first Feb 26, 2027; ends Nov 26, 2030</p></div><div class="card" style="border-top:3px solid #3988ff"><div class="number">15M NEXX</div><h3 data-ru="Стратегический резерв">Strategic treasury reserve</h3><p data-ru="625 000 ежемесячно; с 2 января 2027 до 2 декабря 2028">625,000 monthly; first Jan 2, 2027; ends Dec 2, 2028</p></div></div>
+<p class="small" data-ru="Данные предоставлены проектом на указанную дату, не обновляются автоматически. Разблокировка не означает продажу. Остальные 20% не равны оборотному предложению или ликвидности.">Project-reported snapshot, not automatically updated. Unlocking does not imply selling. The remaining 20% is not equivalent to circulating supply or liquidity.</p>
+<div class="links"><a href="https://lock.jup.ag/" data-ru="Проверить в Jupiter Lock">Verify in Jupiter Lock</a><a href="https://solscan.io/token/CqFXY3ZCfQLZxV1or1vpbTTPbRaVYNtCtT8TSLXQvC8F#holders" data-ru="Держатели NEXX в Solscan">NEXX holders on Solscan</a></div>
 </section>
 
 <section id="security">
 <h2>Transparency by design.</h2>
 <div class="grid">
 <div class="card"><h3>40,000,000 NEXX</h3><p>Long-term reserve locked until November 25, 2031.</p></div>
-<div class="card"><h3>15,000,000 NEXX</h3><p>Development fund. Planned release of 625,000 NEXX per month over approximately two years.</p></div>
-<div class="card"><h3>10,000,000 NEXX</h3><p>Founders fund. Planned release of 625,000 NEXX per quarter over approximately four years.</p></div>
+<div class="card"><h3>15,000,000 NEXX</h3><p data-ru="Фонд развития: 625 000 NEXX ежемесячно.">Development fund: 625,000 NEXX monthly.</p></div><div class="card"><h3>15,000,000 NEXX</h3><p data-ru="Стратегический резерв: 625 000 NEXX ежемесячно, 24 месяца. Новый контракт не может быть отменён, получатель не может быть изменён.">Strategic treasury reserve: 625,000 NEXX monthly for 24 months. The new contract cannot be cancelled and its recipient cannot be changed.</p></div>
+<div class="card"><h3>10,000,000 NEXX</h3><p>Founders fund: 625,000 NEXX per quarter over approximately four years.</p></div>
 <div class="card"><h3>Multisig Security</h3><p>Project treasury protected by a Squads 2-of-3 multisignature wallet.</p></div>
 <div class="card"><h3>Fixed Supply</h3><p>Mint and freeze authorities revoked. Token metadata immutable.</p></div>
 <div class="card"><h3>Liquidity Lock</h3><p>30.04164 LP tokens locked until November 25, 2031.</p></div>
