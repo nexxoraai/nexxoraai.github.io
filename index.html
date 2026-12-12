@@ -49,6 +49,7 @@ footer{text-align:center;border-top:1px solid #203047;padding:35px 20px;color:#8
 <div class="brand" style="display:flex;align-items:center;gap:12px"><img src="file_00000000e61081f4912858a59328b66f.png" alt="NEXXORA AI logo" width="56" height="56" style="object-fit:contain;border-radius:50%"> <span style="color:#fff">NE<span>XX</span>ORA AI</span></div>
 <div>
 <a href="#technology">Technology</a>
+<a href="#beta-launch" data-ru="Запуск бета">Beta Launch</a>
 <a href="#live-market" data-ru="Рынок NEXX">Live Market</a>
 <a href="#tokenomics" data-ru="Токеномика">Tokenomics</a>
 <a href="#security">Security</a>
@@ -64,6 +65,21 @@ footer{text-align:center;border-top:1px solid #203047;padding:35px 20px;color:#8
 <p data-ru="Интеллектуальный анализ рынка. Прозрачность блокчейна. Долгосрочное развитие.">Intelligent market research. Blockchain transparency. Long-term development.</p>
 <a class="btn" href="#technology">Explore NEXXORA AI</a>
 </header>
+<section id="beta-launch">
+<div class="card" style="text-align:center;border-color:#5578c9;padding:32px 16px">
+<div class="small accent" data-ru="СКОРО · ПУБЛИЧНАЯ БЕТА">COMING SOON · PUBLIC BETA</div>
+<h2 data-ru="NEXXORA AI — интеллектуальный анализ рынка">NEXXORA AI — Intelligent Market Analysis</h2>
+<div class="small" data-ru="Планируемая дата запуска">Target beta launch</div>
+<div class="number" data-ru="1 февраля 2027">1 February 2027</div>
+<div class="grid" style="margin:24px auto;max-width:760px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))">
+<div class="agent"><b id="beta-days">—</b><span data-ru="Дни">Days</span></div><div class="agent"><b id="beta-hours">—</b><span data-ru="Часы">Hours</span></div><div class="agent"><b id="beta-minutes">—</b><span data-ru="Минуты">Minutes</span></div><div class="agent"><b id="beta-seconds">—</b><span data-ru="Секунды">Seconds</span></div>
+</div>
+<p data-ru="В разработке: 10 специализированных агентов, планируемый круглосуточный анализ и первый рынок XAU/USD.">In development: 10 specialised agents, planned 24/7 analysis and XAU/USD as the first market.</p>
+<p class="small" data-ru="Планируемая дата: 1 февраля 2027 г., 00:00 по времени Латвии. Запуск зависит от успешного тестирования и проверки результатов. Доходность не гарантируется.">Target: February 1, 2027, 00:00 Latvia time. Release is subject to successful testing and validation. Trading profitability is not guaranteed.</p>
+<p id="beta-elapsed" hidden data-ru="Планируемая дата наступила. Статус запуска будет объявлен отдельно.">Target date reached. Release status will be announced separately.</p>
+</div>
+</section>
+
 
 <section>
 <div class="grid">
@@ -175,6 +191,14 @@ Intelligence. Transparency. Future.<br>
 
 <script>
 let russian=false;
+function updateBetaCountdown(){
+const remaining=Math.max(0,Math.floor((Date.parse('2027-02-01T00:00:00+02:00')-Date.now())/1000));
+const values={days:Math.floor(remaining/86400),hours:Math.floor(remaining/3600)%24,minutes:Math.floor(remaining/60)%60,seconds:remaining%60};
+Object.entries(values).forEach(([key,value])=>{document.getElementById('beta-'+key).textContent=String(value).padStart(2,'0');});
+document.getElementById('beta-elapsed').hidden=remaining>0;
+}
+updateBetaCountdown();
+setInterval(updateBetaCountdown,1000);
 function language(){
 russian=!russian;
 document.documentElement.lang=russian?'ru':'en';
