@@ -40,7 +40,7 @@
   const rate=n=>Number.isFinite(n)&&n>=0&&n<=100?num(n)+'%':'—';
   const duration=n=>count(n)?Math.floor(n/3600)+t(' h ',' ч ')+Math.floor(n%3600/60)+t(' min',' мин'):'—';
   const list=a=>Array.isArray(a)?a:[];
-  let feed,selected,metric='progress',split='validation',days=0;
+  let feed,selected,metric='progress',split='training',days=0;
   function language(){
     document.documentElement.lang=ru?'ru':'en';
     document.querySelectorAll('[data-ru]').forEach(n=>{
@@ -157,6 +157,9 @@
       for(const field of [qty(r.samples),qty(r.evaluated),ok?rate(r.accuracy):'—',ok?rate(r.errorRate):'—',ok&&Number.isFinite(r.deltaPP)&&Math.abs(r.deltaPP)<=100?(r.deltaPP>0?'+':'')+num(r.deltaPP):'—'])tr.insertCell().textContent=field;
     }
     box.append(table);
+    if(split==='training')box.append(make('p',t(
+      'Accuracy measures whether the midpoint rose or did not rise. Change compares cumulative accuracy with the previous evaluated month. Horizons overlap. These are historical training results.',
+      'Точность отражает прогноз роста средней цены или отсутствия роста. Изменение рассчитано относительно накопленной точности за предыдущий оценённый месяц. Периоды пересекаются. Это результаты обучения на истории.'),'subline'));
   }
   const messages={
     PROCESS:['Processing historical prices','Обработка исторических цен'],ANALYZE:['Analyzing market structure','Анализ структуры рынка'],

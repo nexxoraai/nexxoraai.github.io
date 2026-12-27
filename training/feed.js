@@ -39,20 +39,46 @@
     }
     window.dispatchEvent(new CustomEvent('nx:feed',{detail:{s,state,label,date,fail,ru,old,color:labels[state][2]}}));
   }
-  async function refresh(){
+  const source='https://api.github.com/repos/nexxoraai/nexxoraai.github.io/issues/1';
+  const key='nx.core.training.1';
+  const opts=()=>({cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(12000)});
+  function cached(){
+    try{
+      const item=JSON.parse(localStorage.getItem(key));
+      if(valid(item?.data)&&item.data.source==='core')return item;
+    }catch{}
+  }
+  async function read(){
+    const prior=cached();
+    if(prior && prior.at<=Date.now() && Date.now()-prior.at<55000 && !fail)return prior.data;
+    const response=await fetch(source,opts());
+    if(!response.ok)throw Error();
+    const item=await response.json();
+    if(item.id!==7308629340 || typeof item.body!=='string' || item.body.length>60000)throw Error();
+    const data=JSON.parse(item.body);
+    if(!valid(data)||data.source!=='core'||(prior&&time(data.observedAt)<time(prior.data.observedAt)))throw Error();
+    try{localStorage.setItem(key,JSON.stringify({at:Date.now(),data}))}catch{}
+    return data;
+  }
+  async function refresh(event){
     if(busy)return;
     busy=true;
     const btn=document.getElementById('refresh');
     if(btn)btn.disabled=true;
     try{
-      const url=new URL('/training/feed.json',location.origin);
-      url.searchParams.set('minute',Math.floor(Date.now()/60000));
-      const response=await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(12000)});
-      if(!response.ok)throw Error();
-      const data=await response.json();
-      if(!valid(data) || (latest && time(data.observedAt)<time(latest.observedAt)))throw Error();
+      if(event?.type==='online'||event?.type==='click')fail=true;
+      const data=navigator.locks?await navigator.locks.request(key,read):await read();
+      if(latest&&time(data.observedAt)<time(latest.observedAt))throw Error();
       latest=data;fail=false;
-    }catch{fail=true}
+    }catch{
+      fail=true;
+      latest??=cached()?.data;
+      if(!latest)try{
+        const res=await fetch('/training/feed.json',opts());
+        const backup=await res.json();
+        if(res.ok&&valid(backup)&&backup.source==='core')latest=backup;
+      }catch{}
+    }
     finally{busy=false;loaded=true;if(btn)btn.disabled=false;paint()}
   }
   window.NXFeed={refresh,paint,when,percent,count,fraction,time};
