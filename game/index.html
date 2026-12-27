@@ -1,0 +1,40 @@
+<!doctype html><html lang="lv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Space Hunter | NEXXORA AI</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(ellipse at 50% 30%,#162751,#030610 72%);color:#effaff;font:16px Arial,sans-serif;overflow:hidden}
+main{width:min(100%,550px);height:100dvh;margin:auto;display:flex;flex-direction:column;background:#080f22;position:relative;box-shadow:0 0 70px #0008;user-select:none}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:7px}
+header{padding:calc(7px + env(safe-area-inset-top)) 12px 7px;border-bottom:1px solid #25385a}
+a{color:white;text-decoration:none;font-weight:1000;font-style:italic;letter-spacing:1px;margin-right:auto}
+em,#msg{color:#56ffe3}
+button{color:white;background:#12213e;border:1px solid #31486f;border-radius:12px;min-height:42px;padding:8px 12px;font:700 15px Arial;cursor:pointer;touch-action:manipulation}
+button:active{background:#355d89}button:disabled{opacity:.55}
+#hud{padding:8px 14px;font:bold 14px Arial;line-height:1.55}
+strong,.gold{color:#ffd86a}#life{color:#ff7996}
+meter{width:37%;height:14px;accent-color:#54ffdc}
+#field{flex:1;position:relative;min-height:0;overflow:hidden}
+canvas{position:absolute;width:100%;height:100%;touch-action:none}
+#msg{position:absolute;top:31%;width:100%;text-align:center;pointer-events:none;font:bold italic 21px Arial;text-shadow:0 2px 6px #000}
+footer{padding:9px 12px calc(13px + env(safe-area-inset-bottom))}
+footer button{flex:1;min-height:clamp(48px,8dvh,78px);color:#78fff2;touch-action:none;border-color:#2289a7;font-size:23px}
+#cool{font-size:15px;flex:1.45;color:#d4deff;border-color:#607edf}
+#panel{position:absolute;inset:0;overflow:auto;background:linear-gradient(#050b1a33,#060b20e8);display:flex;flex-direction:column;text-align:center;padding:15px}
+section{width:min(100%,390px);margin:auto}
+h1{font-size:clamp(40px,8dvh,76px);letter-spacing:-.06em;line-height:.88;font-weight:1000;font-style:italic;margin:15px 0;text-shadow:0 0 35px #24f4ff4a}
+p{line-height:1.45;color:#c1d5ee;margin:15px auto}
+small{font-size:13px;color:#acc3df;line-height:1.5}
+section>button{display:block;width:100%;margin:9px auto;min-height:50px}
+.primary{color:#02182c;background:linear-gradient(115deg,#64ffda,#39b9ff);border:none}
+.primary:active{background:#66e3ff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.grid button{padding:10px 1px}
+.item{background:#101f39;padding:10px;border-radius:12px;text-align:left;margin:7px 0}
+#panel[hidden],[hidden]{display:none!important}
+@media(max-height:500px){#hud{padding:2px 12px}header,footer{padding:4px 10px}footer button{min-height:40px}}
+</style>
+<main><header><a href="/">NEXXORA <em>AI</em></a><button id="lang">EN</button><button id="sound" aria-label="Sound">♫</button><button id="cart" aria-label="NEXX shop">🛒</button><button id="pause" aria-label="Pause">Ⅱ</button></header>
+<div id="hud" hidden><div class="row"><strong id="bank"></strong><span id="level"></span><span id="life"></span><span id="base"></span></div>
+<div class="row"><span id="target"></span><meter id="bar" max="1"></meter><span id="heat"></span></div></div>
+<div id="field"><canvas></canvas><div id="msg"></div><div id="panel"><section id="card"></section></div></div>
+<footer hidden><button id="left" aria-label="Left">◀</button><button id="cool"></button><button id="right" aria-label="Right">▶</button></footer></main>
+<script src="game.js"></script></html>
