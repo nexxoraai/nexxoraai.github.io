@@ -43,6 +43,63 @@ function enableAudio(){
   return loading
  }catch{return null}
 }
+// The music bus shares the master mute and limiter with battle effects.
+const tracks={orbit:{gain:.31,offset:0},titan:{gain:.33,offset:0}};
+let current=null,desired=null;
+function prepareTrack(name){
+ const track=tracks[name];
+ if(!track.promise)track.promise=fetch(name+'-v1.mp3').then(res=>{
+  if(!res.ok)throw Error('Missing soundtrack');
+  return res.arrayBuffer()
+ }).then(bytes=>audio.decodeAudioData(bytes)).catch(()=>{
+  track.promise=null;
+  return null
+ });
+ return track.promise
+}
+function fadeOut(seconds,remember){
+ if(!current)return;
+ const {source,gain,track,started,offset}=current,now=audio.currentTime;
+ track.offset=remember?(offset+now-started)%source.buffer.duration:0;
+ const value=gain.gain.value;
+ gain.gain.cancelScheduledValues(now);
+ gain.gain.setValueAtTime(value,now);
+ gain.gain.linearRampToValueAtTime(0,now+seconds);
+ source.stop(now+seconds+.01);current=null
+}
+function syncMusic(){
+ const name=mode==='play'&&!muted&&!d.noMusic&&phase!=='next'?(phase==='boss'?'titan':'orbit'):null;
+ if(desired===name)return;
+ desired=name;
+ if(!name){
+  fadeOut(phase==='next'&&mode==='play'?.7:.09,mode!=='end'&&mode!=='win'&&phase!=='next');
+  return
+ }
+ if(!enableAudio()){desired=null;return}
+ prepareTrack(name).then(buffer=>{
+  if(desired!==name||current?.name===name)return;
+  if(!buffer){desired=null;return}
+  fadeOut(.65,false);
+  const track=tracks[name],source=audio.createBufferSource(),gain=audio.createGain(),now=audio.currentTime;
+  source.buffer=buffer;source.loop=true;
+  gain.gain.setValueAtTime(0,now);
+  gain.gain.linearRampToValueAtTime(track.gain,now+(name==='titan'?.28:.55));
+  source.connect(gain);gain.connect(bus);
+  source.onended=()=>{source.disconnect();gain.disconnect()};
+  current={source,gain,track,name,started:now,offset:track.offset};
+  source.start(now,track.offset);
+  if(name==='orbit')prepareTrack('titan')
+ })
+}
+function musicLabel(){
+ const button=$('music');
+ button.disabled=muted;
+ button.title=d.noMusic?tr('Ieslēgt mūziku','Enable music'):tr('Izslēgt mūziku','Mute music');
+ button.setAttribute('aria-label',button.title);
+ button.setAttribute('aria-pressed',String(!d.noMusic&&!muted))
+}
+$('music').onclick=()=>{d.noMusic=!d.noMusic;save();musicLabel();syncMusic()};
+
 function play(name,volume=1,rate=1,pan=0,limit=.04){
  if(muted)return;
  const ready=enableAudio();
@@ -67,6 +124,7 @@ function play(name,volume=1,rate=1,pan=0,limit=.04){
 function silence(){for(const src of active)src.stop();active.clear()}
 function boom(big,pan=0){play(big?'blast':'impact',big?.92:.56,big?.92:1,pan,.075)}
 function soundLabel(){
+ musicLabel();syncMusic();
  const button=$('sound');
  button.textContent=muted?'🔇':'🔊';
  button.setAttribute('aria-label',muted?tr('Ieslēgt skaņu','Enable sound'):tr('Izslēgt skaņu','Mute sound'))
@@ -220,13 +278,13 @@ if(!storage)add('p',tr('Saglabāšana nav pieejama.','Storage unavailable.'));
 $('panel').scrollTop=0
 }
 function begin(){
-L=1;startRun();score=earned=0;hp=maxHP();shield=d.shield?3:0;
+tracks.orbit.offset=tracks.titan.offset=0;L=1;startRun();score=earned=0;hp=maxHP();shield=d.shield?3:0;
 if(d.shield){d.shield--;save()}
 wave();view('play');say('LVL '+L);play('jet',.42,1.2)
 }
 let bossMax;
 function wave(){
-kills=0;goal=9+Math.min(20,L*2);base=3;phase='wave';spawn=.35;
+kills=0;goal=9+Math.min(20,L*2);base=3;phase='wave';spawn=.35;syncMusic();
 enemies=[];bosses=[];bad=[];bullets=[];beams=[];coins=[];fx=[];
 wings[0].delay=.5;wings[1].delay=.94;heat=cd=fr=rt=dtm=0;hot=false;inv=1.4;px=.5;say('LVL '+L)
 }
@@ -253,7 +311,7 @@ function aim(x,y,s,n=1,spread=.18){
 let a=Math.atan2(Y()-y,px*W-x);for(let i=0;i<n;i++)shot(x,y,a+(i-(n-1)/2)*spread,s)
 }
 function boss(){
-phase='boss';enemies=[];bad=[];bullets=[];
+phase='boss';syncMusic();enemies=[];bad=[];bullets=[];
 let n=L>=16&&L<20?2:1,max=Math.round((32+L*9)*(L===10?1.55:L===20?2.1:1)/n);
 bossMax=n*max;
 for(let i=0;i<n;i++)bosses.push({i,n,x:W*(n===2?.27+i*.46:.5),y:H*.22,r:Math.min(W*(n===2?.106:L===10||L===20?.205:.145),H*.16,86),max,hp:max,age:0,fire:1+i*.6,round:0});
@@ -322,7 +380,7 @@ return false
 enemies=enemies.filter(e=>e.hp>0);bosses=bosses.filter(b=>b.hp>0);
 if(phase==='wave'&&kills>=goal)boss();
 if(phase==='boss'&&!bosses.length){
-phase='next';wait=2.3;bad=[];beams=[];bullets=[];let reward=40+L*15;earn(reward);score+=L*500;
+phase='next';syncMusic();wait=2.3;bad=[];beams=[];bullets=[];let reward=40+L*15;earn(reward);score+=L*500;
 {d.unlocked=Math.max(d.unlocked,Math.min(20,L+1));d.best=Math.max(d.best,score);save()}
 say('+'+reward+' NEXX');play('metal',.47,.84)
 }

@@ -39,10 +39,15 @@ section>button{display:block;width:100%;margin:9px auto;min-height:50px}
 #nick button{color:#56ffe3}
 #nicknote{display:block;color:#b8cfe9;font-size:13px;line-height:1.35}
 .rank{display:grid;grid-template-columns:26px minmax(0,1fr) auto auto;overflow-wrap:anywhere;font-size:clamp(13px,3.8vw,16px)}
+header button{padding:7px;min-width:40px}
+#music{color:#56ffe3;font-size:20px;position:relative}
+#music[aria-pressed=false]{color:#a7b3cd}
+#music[aria-pressed=false]:after{content:"";position:absolute;background:currentColor;width:23px;height:2px;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-48deg)}
+@media(max-width:390px){header{gap:4px;padding-inline:6px}header button{min-width:36px;padding:5px}header a{font-size:13px;letter-spacing:0}}
 </style>
-<main><header><a href="/">NEXXORA <em>AI</em></a><button id="lang">EN</button><button id="sound" aria-label="Sound">♫</button><button id="cart" aria-label="NEXX shop">🛒</button><button id="pause" aria-label="Pause">Ⅱ</button></header>
+<main><header><a href="/">NEXXORA <em>AI</em></a><button id="lang">EN</button><button id="music" aria-label="Music">♫</button><button id="sound" aria-label="Sound">♫</button><button id="cart" aria-label="NEXX shop">🛒</button><button id="pause" aria-label="Pause">Ⅱ</button></header>
 <div id="hud" hidden><div class="row"><strong id="bank"></strong><span id="level"></span><span id="life"></span><span id="base"></span></div>
 <div class="row"><span id="target"></span><meter id="bar" max="1"></meter><span id="heat"></span></div></div>
 <div id="field"><canvas></canvas><div id="msg"></div><div id="panel"><section id="card"></section></div></div>
 <footer hidden><button id="left" aria-label="Left">◀</button><button id="cool"></button><button id="right" aria-label="Right">▶</button></footer></main>
-<script src="game.js?v=battle1"></script></html>
+<script src="game.js?v=score1"></script></html>
