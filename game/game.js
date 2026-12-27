@@ -1,6 +1,6 @@
 'use strict';
 const $=s=>document.getElementById(s),c=document.querySelector('canvas'),g=c.getContext('2d'),footer=document.querySelector('footer');
-let W,H,px=.5,held=0,mode='menu',from='menu',L=1,trial=false,t=0,hp=5,base,shield=0,inv=0,heat,hot,cd,fr,rt,dtm,kills,goal,earned,score,phase,spawn,wait,notice=0,muted=false,audio;
+let W,H,px=.5,held=0,mode='menu',from='menu',L=1,t=0,hp=5,base,shield=0,inv=0,heat,hot,cd,fr,rt,dtm,kills,goal,earned,score,phase,spawn,wait,notice=0,muted=false,audio;
 let enemies=[],bosses=[],bullets=[],bad=[],coins=[],beams=[],fx=[];
 const key='nexxora_hardcore_2',d={coins:0,best:0,unlocked:1,life:0,shield:0,lv:/^lv/i.test(navigator.language)};
 let storage=true;
@@ -23,7 +23,7 @@ try{audio??=new AudioContext();if(audio.state==='suspended')audio.resume();let o
 function say(s){$('msg').textContent=s;notice=1.35}
 function hud(){
 let health=bosses.reduce((s,b)=>s+b.hp,0);
-$('bank').textContent='◉ '+(trial?earned:d.coins);$('level').textContent=(trial?'TEST ':'LVL ')+L;
+$('bank').textContent='◉ '+d.coins;$('level').textContent='LVL '+L;
 $('life').textContent='♥ '+hp+(shield?' 🛡'+shield:'');$('base').textContent='⬡ '+base;
 $('target').textContent=health?names[L-1]:tr('Flote ','Fleet ')+kills+'/'+goal;
 $('bar').value=health?health/bossMax:kills/goal;
@@ -42,7 +42,7 @@ function view(m){
 mode=m;held=0;
 $('lang').textContent=d.lv?'EN':'LV';document.documentElement.lang=d.lv?'lv':'en';
 $('panel').hidden=m==='play';$('hud').hidden=footer.hidden=m!=='play';
-$('cart').disabled=m==='shop'||trial&&['play','pause'].includes(m);
+$('cart').disabled=m==='shop';
 $('pause').disabled=!['play','pause'].includes(m);$('pause').textContent=m==='pause'?'▶':'Ⅱ';
 $('msg').textContent='';fit();
 if(m==='play'){hud();return}
@@ -67,35 +67,49 @@ save();tone(900);view('shop')
 },'gold',row).disabled=!!owned||d.coins<cost
 });
 btn(tr('Atgriezties','Back'),back);
-}else if(m==='levels'){
-add('h2',tr('Izvēlies līmeni','Select a level'));
-let grid=add('div','',null,'grid');
-for(let i=1;i<=20;i++){let test=i>d.unlocked;add('button',i+'<br><small>'+(test?'TEST':'LVL')+'</small>',()=>begin(i,test),test?'':'gold',grid)}
-add('p',tr('TEST režīmā monētas un progress netiek saglabāti.','Practice does not save coins or progress.'));
-btn(tr('Atgriezties','Back'),back)
+ }else if(m==='top'){
+add('h2','TOP 10');
+add('small',tr('Tavs pilots · ','Your pilot · ')+pilot);
+const box=add('div','');
+const refresh=++revision;
+box.textContent=tr('Ielādē…','Loading…');
+Promise.resolve(pending).then(()=>request()).then(rows=>{
+ if(revision!==refresh||!Array.isArray(rows))throw Error();
+ box.textContent='';
+ if(!rows.length){box.textContent=tr('Pagaidām nav rezultātu. Pabeidz spēli ar vismaz 100 punktiem.','No scores yet. Finish a game with at least 100 points.');return}
+ for(const [i,row] of rows.slice(0,10).entries()){
+ const line=add('div','',null,'row item',box);
+ for(const value of [i+1+'.',row.pilot,'LVL '+row.level,row.score+' pts']){
+ let cell=add('b','',null,row.pilot===pilot?'gold':'',line);cell.textContent=value
+ }
+ }
+}).catch(()=>box.textContent=tr('Tabula nav pieejama. Mēģini vēlreiz.','Leaderboard unavailable. Please retry.'));
+btn(tr('Atjaunināt','Refresh'),()=>view('top'));
+btn(tr('Atgriezties','Back'),back,'primary');
 }else{
 if(m==='menu'){
 add('small','N E X X O R A &nbsp; / &nbsp; A R C A D E');
 add('h1','SPACE<br><em>HUNTER</em>');
 add('p',tr('Velc kuģi ar pirkstu vai lieto ◀ ▶. Lāzeri šauj automātiski. Dzesē tos ar ❄ vai C. Ja garām tiek trīs kuģi, bāze krīt.','Drag or use ◀ ▶ to steer. Lasers fire automatically. Cool them with ❄ or C. Three breaches destroy your base.'));
-btn(tr('Sākt spēli','Play'),()=>begin(1,false),'primary')
+btn(tr('Sākt spēli','Play'),()=>begin(),'primary')
 }else{
 add('h2',m==='pause'?tr('Pauze','Paused'):m==='win'?tr('Uzvara!','Victory!'):base?tr('Kuģis zaudēts','Ship lost'):tr('Bāze kritusi','Base lost'));
-add('p',(trial?'TEST · ':'')+'LVL '+L+' / 20 · '+score+' pts · ◉ '+earned);
-btn(m==='pause'?tr('Turpināt','Resume'):tr('Spēlēt vēlreiz','Play again'),()=>m==='pause'?view('play'):begin(m==='win'&&!trial?1:L,trial),'primary')
+add('p','LVL '+L+' / 20 · '+score+' pts · ◉ '+earned);
+btn(m==='pause'?tr('Turpināt','Resume'):tr('Spēlēt vēlreiz','Play again'),()=>m==='pause'?view('play'):begin(),'primary')
 }
-if(!(trial&&m==='pause'))btn(tr('NEXX veikals','NEXX shop')+' · ◉ '+d.coins,shop,'gold');
-if(m!=='pause')btn(tr('Izvēlēties līmeni','Select level'),()=>{from=m;view('levels')});
-if(m!=='menu')btn(tr('Galvenā izvēlne','Main menu'),()=>{trial=false;view('menu')});
+btn(tr('NEXX veikals','NEXX shop')+' · ◉ '+d.coins,shop,'gold');
+btn('TOP 10',()=>{from=m;view('top')});
+if(m!=='menu')btn(tr('Galvenā izvēlne','Main menu'),()=>{view('menu')});
 add('small',tr('Rekords ','Best ')+d.best+' · LVL '+d.unlocked+'<br>')
 }
+if(m==='menu')add('small',tr('TOP 10 publiski rāda pilota kodu, līmeni un labāko punktu skaitu.','TOP 10 displays your pilot code, level and best score publicly.')+'<br>');
 add('small',tr('NEXX ir tikai spēles punkti. Progresu glabā šajā pārlūkā.','NEXX are game points only. Progress is local to this browser.'));
 if(!storage)add('p',tr('Saglabāšana nav pieejama.','Storage unavailable.'));
 $('panel').scrollTop=0
 }
-function begin(l,test){
-L=l;trial=test;score=earned=0;hp=maxHP();shield=test||d.shield?3:0;
-if(!test&&d.shield){d.shield--;save()}
+function begin(){
+L=1;startRun();score=earned=0;hp=maxHP();shield=d.shield?3:0;
+if(d.shield){d.shield--;save()}
 wave();view('play');say('LVL '+L);tone(720)
 }
 let bossMax;
@@ -104,12 +118,12 @@ kills=0;goal=9+Math.min(20,L*2);base=3;phase='wave';spawn=.35;
 enemies=[];bosses=[];bad=[];bullets=[];beams=[];coins=[];fx=[];
 heat=cd=fr=rt=dtm=0;hot=false;inv=1.4;px=.5;say('LVL '+L)
 }
-function end(win){if(!trial){d.best=Math.max(d.best,score);save()}view(win?'win':'end')}
-function earn(n){earned+=n;if(!trial){d.coins+=n;save()}}
+function end(win){submitRun();{d.best=Math.max(d.best,score);save()}view(win?'win':'end')}
+function earn(n){earned+=n;{d.coins+=n;save()}}
 function hurt(){
 if(inv>0)return;inv=1.1;tone(110,.2);
 if(shield){shield--;return}
-if(--hp===0&&!trial&&d.life){hp++;d.life--;save()}
+if(--hp===0&&d.life){hp++;d.life--;save()}
 burst(px*W,Y(),'#ff5370')
 }
 function addEnemy(x,type='',side=0){
@@ -147,7 +161,7 @@ t+=dt;inv-=dt;if((notice-=dt)<=0)$('msg').textContent='';
 px=cap(px+held*dt*.94,.075,.925);
 let x=px*W,y=Y();
 if(phase==='wave'&&(spawn-=dt)<=0){group();spawn=Math.max(.53,1.23-L*.039)}
-if(phase==='next'&&(wait-=dt)<=0){if(L===20||trial)return end(true);L++;wave();return}
+if(phase==='next'&&(wait-=dt)<=0){if(L===20)return end(true);L++;wave();return}
 heat=Math.max(0,heat-dt*(hot?47:d.legend?16:d.ship?13:10));if(heat<=20)hot=false;
 cd-=dt;fr-=dt;rt-=dt;dtm-=dt;
 let targets=bosses.length?bosses:enemies;
@@ -194,7 +208,7 @@ enemies=enemies.filter(e=>e.hp>0);bosses=bosses.filter(b=>b.hp>0);
 if(phase==='wave'&&kills>=goal)boss();
 if(phase==='boss'&&!bosses.length){
 phase='next';wait=2.3;bad=[];beams=[];bullets=[];let reward=40+L*15;earn(reward);score+=L*500;
-if(!trial){d.unlocked=Math.max(d.unlocked,Math.min(20,L+1));d.best=Math.max(d.best,score);save()}
+{d.unlocked=Math.max(d.unlocked,Math.min(20,L+1));d.best=Math.max(d.best,score);save()}
 say('+'+reward+' NEXX');tone(900,.3)
 }
 bad=bad.filter(b=>{
@@ -278,12 +292,29 @@ $(id).onlostpointercapture=$(id).onpointerup=$(id).onpointercancel=()=>held=0
 }
 onkeydown=e=>{
 if(e.repeat)return;
-if(e.key==='Escape'){if(['levels','shop'].includes(mode))view(from);else pause()}
+if(e.key==='Escape'){if(['top','shop'].includes(mode))view(from);else pause()}
 if(['ArrowLeft','a'].includes(e.key))move(-1);
 if(['ArrowRight','d'].includes(e.key))move(1);
 if(e.key==='c')cool()
 };
 onkeyup=()=>held=0;onblur=()=>{held=0;if(mode==='play')pause()};
-view('menu');let last=performance.now();
+const endpoint='https://nexxora-space-hunter-scores.deniskrahinovs.chatgpt.site/scores';
+d.id ||= crypto.randomUUID();save();
+const pilot=d.id.slice(0,8).toUpperCase();
+let revision=0,currentRun,pending;
+async function request(payload){
+ const res=await fetch(endpoint,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(9000),...(payload?{method:'POST',body:JSON.stringify(payload)}:{})});
+ if(!res.ok)throw Error();
+ return res.json()
+}
+function startRun(){
+ currentRun=Promise.resolve(pending).then(()=>request({id:d.id,action:'start'})).catch(()=>null)
+}
+function submitRun(){
+ if(!score)return;
+ const result={id:d.id,score,level:L};
+ pending=currentRun.then(info=>{if(!info)throw Error();return request({...result,run:info.run})}).catch(()=>{if(['win','end'].includes(mode))$('card').append(tr(' Rezultāts palika šajā ierīcē.',' Score saved locally only.'))})
+}
+view(location.hash==='#top'?'top':'menu');let last=performance.now();
 function frame(now){let dt=Math.min(.04,(now-last)/1000);last=now;if(mode==='play')step(dt);else t+=dt;draw();requestAnimationFrame(frame)}
 requestAnimationFrame(frame)
