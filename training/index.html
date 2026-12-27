@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Training Live | NEXXORA AI</title>
+<meta name="description" content="Follow NEXXORA AI CORE through its historical XAU/USD training. See the latest reported progress, training periods and validation results.">
+<link rel="canonical" href="https://nexxora.dev/training/">
+<link rel="icon" href="/file_00000000e61081f4912858a59328b66f.png">
+<link rel="stylesheet" href="/training/dashboard.css">
+<script defer src="/training/feed.js"></script>
+<script defer src="/training/dashboard.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="/"><img src="/file_00000000e61081f4912858a59328b66f.png" alt="" width="42" height="42">NE<span>XX</span>ORA AI</a>
+<div class="tools"><a class="back" href="/" data-ru="← На главную">← Home</a>
+<button id="lang" type="button" aria-label="Switch language">EN / RU</button></div>
+</div></header>
+<main class="wrap">
+<div class="mast"><div><div class="eyebrow">NEXXORA AI CORE &nbsp; / &nbsp; XAU/USD</div>
+<h1>AI Training <span>Live</span></h1></div>
+<div class="tools"><b id="state" role="status">…</b>
+<button title="Refresh" id="refresh" aria-label="Refresh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11a9 9 0 1 0-2 7M21 4v7h-7"/></svg></button></div></div>
+<noscript>Enable JavaScript to view training reports.</noscript>
+<section class="hero">
+<svg id="net" viewBox="0 0 560 240" aria-hidden="true"></svg>
+<div class="readout"><h2 data-ru="Обработка исторических данных">Historical training progress</h2>
+<div id="percent">—</div>
+<div id="fraction"></div></div>
+<div class="meter" role="progressbar" aria-label="Completed months" aria-valuemin="0" aria-valuemax="100"><div></div></div>
+<div class="figures">
+<div><small data-ru="Завершено месяцев">Months completed</small><strong id="done">—</strong></div>
+<div><small data-ru="Осталось месяцев">Months left</small><strong id="left">—</strong></div>
+<div><small data-ru="Месяц в отчёте">Month in focus</small><strong id="month">—</strong></div>
+<div><small data-ru="Горизонты прогноза">Forecast horizons</small><strong id="horizons">—</strong></div>
+</div>
+</section>
+<div class="stamp"><span id="notice"></span><time id="observed"></time></div>
+<section class="box">
+<div class="row"><h2 data-ru="Этапы обучения">Training timeline</h2><div class="legend">
+<span data-ru="Завершено">Complete</span><span data-ru="В отчёте">In focus</span><span data-ru="Впереди">Remaining</span>
+</div></div>
+<div id="months"></div>
+<div class="subline"><span id="inspect"></span><span id="units" data-ru="Одна ячейка — один месяц данных">Each block is one month of data</span></div>
+</section>
+<section class="box" id="metrics" hidden><h2 data-ru="Статистика CORE">CORE statistics</h2><div id="kpis"></div></section>
+<section class="box">
+<div class="row"><h2 data-ru="История обучения">Training history</h2>
+<div id="ranges" class="tabs"></div></div>
+<div id="plot"></div>
+<div id="selector"></div>
+</section>
+<section class="box">
+<div class="row"><h2 data-ru="Качество прогнозов">Forecast performance</h2><div id="splits" class="tabs"></div></div>
+<div id="scores"></div>
+</section>
+<section class="box" id="activity" hidden><h2 data-ru="События CORE">CORE activity</h2><ol id="events"></ol></section>
+<details class="box"><summary data-ru="Как читать панель">How to read this dashboard</summary>
+<p data-ru="Процент показывает долю завершённых исторических месяцев. Месяцы отличаются по числу тиков и времени обработки. Это не оценка точности или готовности модели.">Progress counts completed historical months. Each month can take a different amount of time. This percentage does not measure accuracy or readiness for release.</p>
+<p data-ru="Панель проверяет обновления каждую минуту. Через три минуты без свежих данных статус меняется на «Нет связи». Последний отчёт остаётся доступным. Время указано для Риги.">The dashboard checks for updates every minute. After three minutes without fresh telemetry, the feed is marked offline. The last report remains visible. Times are shown in Riga local time.</p>
+<p data-ru="Результаты обучения и независимой проверки показаны отдельно. Данные закрытых экзаменов не публикуются.">Training and independent validation results are reported separately. Reserved exam data stays private.</p>
+</details>
+<footer><span data-ru="Результаты на исторических данных не гарантируют будущую доходность. Реальная торговля отключена.">Historical training results do not guarantee future trading performance. Live trading remains disabled.</span><a href="/">nexxora.dev</a></footer>
+</main></body></html>
