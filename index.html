@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,139 +12,138 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"NEXXORA AI","url":"https://nexxora.dev/"}</script>
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#070b14;color:#eaf1ff;font-family:Arial,sans-serif;line-height:1.7}
-nav{display:flex;align-items:center;justify-content:space-between;padding:20px 6%;border-bottom:1px solid #203047;flex-wrap:wrap;gap:15px}
-.brand{font-size:24px;font-weight:900;letter-spacing:3px;color:#fff}
-.brand span{color:#42d9ff}
-nav a{color:#aabbd0;text-decoration:none;margin-right:15px;font-size:14px}
-button,.btn{display:inline-block;background:#42d9ff;color:#080b12;border:0;border-radius:8px;padding:12px 22px;font-weight:bold;text-decoration:none;cursor:pointer}
-.hero{text-align:center;padding:100px 20px;background:radial-gradient(ellipse at top,#211449,transparent 70%)}
-.logo{width:95px;height:95px;object-fit:contain}
-h1{font-size:clamp(42px,8vw,90px);letter-spacing:5px;line-height:1.1;margin:25px 0}
-h2{font-size:32px;margin-bottom:25px}
-.accent{color:#42d9ff}
-p{color:#aabbd0}
-.hero p{max-width:720px;margin:20px auto 30px;font-size:19px}
-section{max-width:1150px;margin:auto;padding:55px 24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:#101827;border:1px solid #24344b;border-radius:16px;padding:25px}
-.number{font-size:34px;font-weight:bold;color:#42d9ff}
-.small{font-size:13px;color:#94a6bf}
-.tokenomics{display:flex;align-items:center;justify-content:center;gap:45px;flex-wrap:wrap}
-.donut{width:250px;height:250px;border-radius:50%;background:conic-gradient(#42d9ff 0% 40%,#13c9a1 40% 55%,#a78bfa 55% 65%,#3988ff 65% 80%,#64748b 80% 100%);display:grid;place-items:center}
-.donut div{background:#070b14;width:170px;height:170px;border-radius:50%;display:grid;place-content:center;text-align:center;font-size:30px;font-weight:bold}
-.legend{min-width:270px}
-.item{display:flex;justify-content:space-between;gap:20px;padding:10px;border-bottom:1px solid #203047}
-.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:10px}
-.address{overflow-wrap:anywhere;background:#101827;padding:20px;border-radius:10px;font-family:monospace}
-.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-.links a{color:#91dfff;border:1px solid #344359;padding:10px 20px;border-radius:8px;text-decoration:none}
-footer{text-align:center;border-top:1px solid #203047;padding:35px 20px;color:#8494ab;font-size:13px}
-.hero{padding:36px 20px 60px;background:radial-gradient(ellipse at top,#211449,transparent 75%)} .hero-banner{display:block;width:min(1200px,100%);height:auto;margin:0 auto 32px;border-radius:18px;border:1px solid #394b82;box-shadow:0 0 40px #6337c43b} .hero h1{font-size:clamp(34px,6vw,65px)} .card{background:linear-gradient(145deg,#121d32,#141025);border-color:#34416b} .card:hover{border-color:#42d9ff} .btn,button{background:linear-gradient(110deg,#42d9ff,#a78bfa)} .agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;margin-top:24px}.agent{padding:18px 10px;text-align:center;border:1px solid #394b82;border-radius:12px;background:#11182c}.agent b{display:block;color:#42d9ff;font-size:23px}.agent span{font-size:13px;color:#c0cce0}@media(max-width:600px){nav{padding:16px}nav a{display:inline-block;margin-bottom:8px}.hero{padding:20px 12px 35px}.hero-banner{border-radius:8px}section{padding:32px 16px}.grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.card{padding:16px}.number{font-size:27px}.legend{min-width:0;width:100%}}
-.market-frame{width:100%;height:650px;border:1px solid #394b82;border-radius:16px;background:#101827;display:block}@media(max-width:600px){.market-frame{height:540px;border-radius:10px}}
-.nx-network{position:relative;max-width:900px;height:660px;margin:32px auto;background:radial-gradient(ellipse,#29215b 0%,#111b36 42%,#090e1b 75%);border:1px solid #40528a;border-radius:28px;overflow:hidden}.nx-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.nx-links line{stroke:#65dfff;stroke-width:1.5;stroke-dasharray:6 9;animation:nx-flow 5s linear infinite;opacity:.65}.nx-node,.nx-core{position:absolute;left:var(--x,50%);top:var(--y,50%);transform:translate(-50%,-50%);width:clamp(100px,19%,155px);box-sizing:border-box;padding:12px 6px;text-align:center;border:1px solid #5578c9;border-radius:14px;background:#111b34;box-shadow:0 0 22px #42d9ff30;display:flex;flex-direction:column;gap:5px}.nx-node b,.nx-core b{color:#65e8ff;font-size:23px}.nx-node span{font-size:13px;color:#eef5ff}.nx-node small,.nx-core small{font-size:11px;color:#b8c6e8}.nx-core{width:160px;height:160px;justify-content:center;border-radius:50%;border:2px solid #a78bfa;box-shadow:0 0 45px #a78bfa88;background:radial-gradient(#382766,#10172e);animation:nx-pulse 4s ease-in-out infinite}.nx-core strong{color:#fff;font-size:18px}@keyframes nx-flow{to{stroke-dashoffset:-60}}@keyframes nx-pulse{50%{box-shadow:0 0 65px #42d9ff99}}@media(max-width:650px){.nx-network{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px}.nx-links{display:none}.nx-node,.nx-core{position:relative;left:auto;top:auto;transform:none;width:100%;min-height:100px}.nx-core{grid-column:1/-1;width:145px;height:145px;margin:8px auto 16px}.nx-node:last-child{grid-column:1/-1}}@media(prefers-reduced-motion:reduce){.nx-core,.nx-links line{animation:none}}
-/* Light financial research design */
-:root{color-scheme:light;--ink:#14233b;--muted:#52647c;--blue:#2459c4;--line:#dce5ef}
-body{background:#f5f8fc;color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65}
-nav{background:#fff;border-color:var(--line);padding:16px 5%;gap:16px}nav .brand,nav .brand>span{color:var(--ink)!important}nav .brand span span{color:var(--blue)}nav a{color:#40536d;font-weight:600}nav a:hover{color:var(--blue)}
-button,.btn{background:var(--blue);color:#fff;border-radius:8px;box-shadow:none}button:hover,.btn:hover{background:#1947a3}a:focus-visible,button:focus-visible{outline:3px solid #7958cf;outline-offset:4px}
-.hero{background:linear-gradient(120deg,#fff 25%,#eaf1ff);text-align:left;padding:76px 24px;border-bottom:1px solid var(--line)}.hero-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}.hero h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.045em;line-height:1.08;margin:20px 0}.hero p{margin:20px 0 28px;font-size:18px}.eyebrow{font-size:12px;letter-spacing:1.6px;font-weight:750;color:var(--blue)}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.secondary{color:var(--blue);text-decoration:none;font-weight:650;padding:12px 18px;border:1px solid #b7c9e8;border-radius:8px}.hero-panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 18px 60px #243d7010}.hero-panel .logo{width:64px;height:64px;border-radius:50%;margin-bottom:12px}.hero-metric{font-size:26px;font-weight:750;color:var(--ink);padding:15px 0;border-bottom:1px solid var(--line)}.hero-metric:last-child{border:0}.hero-metric span{display:block;font-size:13px;font-weight:500;color:var(--muted)}
-section{padding:48px 24px;scroll-margin-top:20px}h2{font-size:clamp(25px,3vw,34px);letter-spacing:-.025em;line-height:1.2}p,.small{color:var(--muted)}.accent,.number{color:var(--blue)}.card,.agent{background:#fff;border:1px solid var(--line);box-shadow:0 4px 20px #243d7007;border-radius:14px}.card:hover{border-color:#b7c9e8}.agent b{color:var(--blue)}.agent span{color:var(--muted)}.donut div{background:#fff}.item{border-color:var(--line)}.address{background:#eaf0f8;color:var(--ink)}.links a{color:#2459c4;border-color:#cbd9ed;background:#fff}.market-frame{background:#fff;border-color:var(--line)}.nx-network{background:radial-gradient(ellipse,#e1e9ff,#f8faff 75%);border-color:#cbd9ed}.nx-node,.nx-core{background:#fff;border-color:#a9bfe6;box-shadow:0 4px 16px #284a9015}.nx-node b,.nx-core b{color:var(--blue)}.nx-node span,.nx-core strong{color:var(--ink)}.nx-node small,.nx-core small{color:var(--muted)}.nx-links line{stroke:#6388cc}.nx-core{animation:none;border-color:#7958cf}footer{background:#eaf0f8;border-color:var(--line);color:var(--muted)}footer>div{background:#fff!important;border-color:var(--line)!important}footer a,footer>div>div:first-child{color:var(--blue)!important}
-@media(max-width:700px){.hero{padding:40px 20px}.hero-inner{grid-template-columns:1fr;gap:24px}.hero-panel{padding:20px}section{padding:32px 16px}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
-body{background:#fff} .hero{background:linear-gradient(120deg,#fff 60%,#f6f8fc)} .hero-panel{box-shadow:0 12px 40px #243d7009} .nx-network{background:radial-gradient(ellipse,#f1f5ff,#fff 80%)} footer{background:#fafbfd} .address{background:#f7f9fc} .card,.agent{box-shadow:none} section:nth-of-type(even){background:#fcfdff;border-radius:16px}.about-intro{max-width:850px;font-size:18px}.about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.about-grid h3{font-size:21px;line-height:1.3;margin:12px 0}.about-grid a{color:var(--blue);font-weight:650}@media(max-width:650px){.about-grid{grid-template-columns:1fr}}
-/* Christmas logo decoration — original logo asset stays unchanged. */
-.festive-logo{position:relative;display:inline-flex;flex:none;width:56px;height:56px;vertical-align:middle;isolation:isolate;margin-top:8px}
-.festive-logo>img{display:block;width:100%;height:100%;border-radius:50%;object-fit:contain}
-.hero-panel .festive-logo{width:64px;height:64px;margin:6px 0 12px}
-.hero-panel .festive-logo>img{margin:0}
-.nx-santa-hat{position:absolute;z-index:2;pointer-events:none;top:-21%;left:-12%;width:92%;height:61%;transform:rotate(-18deg);transform-origin:50% 80%;filter:drop-shadow(0 2px 2px #581b2038)}
-.nx-santa-hat::before{content:"";position:absolute;inset:0 3% 15% 5%;background:linear-gradient(125deg,#ff6471 2%,#e62937 41%,#a71027 92%);clip-path:polygon(5% 90%,14% 64%,25% 35%,41% 14%,58% 5%,72% 9%,83% 22%,91% 43%,96% 64%,80% 56%,67% 31%,72% 91%);border-radius:35%}
-.nx-santa-hat::after{content:"";position:absolute;left:2%;bottom:4%;width:77%;height:28%;border-radius:999px;background:linear-gradient(180deg,#fff 15%,#f8f6f1 55%,#dedbe4);box-shadow:0 1px 2px #5b37374f}
-.nx-santa-pom{position:absolute;right:-2%;top:37%;width:24%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 26%,#fff 30%,#e4e0e8 100%);box-shadow:0 1px 3px #55313b40}
-.nx-sparkle{position:absolute;z-index:3;pointer-events:none;width:13px;height:13px;background:linear-gradient(135deg,#fff3ad,#e7a12d 65%,#c77b18);clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);animation:nx-festive-twinkle 2.8s ease-in-out infinite;transform-origin:center}
-.nx-sparkle--one{top:0;right:-9%;width:15px;height:15px}
-.nx-sparkle--two{top:43%;left:-12%;width:10px;height:10px;animation-delay:-.9s}
-.nx-sparkle--three{bottom:-2%;right:5%;width:11px;height:11px;animation-delay:-1.7s}
-@keyframes nx-festive-twinkle{0%,100%{opacity:.55;transform:scale(.75)}50%{opacity:1;transform:scale(1.12)}}
-@media(prefers-reduced-motion:reduce){.nx-sparkle{animation:none;opacity:1}}
-
+:root{--ink:#101f39;--blue:#174ed6;--line:#dce4ef;--muted:#50617a}
+body{margin:0;color:var(--ink);font:16px/1.58 Arial,sans-serif;overflow-wrap:anywhere}
+a,button{color:var(--blue);text-decoration:none;font:600 14px/1.5 Arial,sans-serif;cursor:pointer}
+a:hover{text-decoration:underline}
+button,.btn{display:inline-block;background:var(--blue);color:white;border:0;border-radius:7px;padding:13px 19px}
+button:hover,.btn:hover{background:#113ea8;text-decoration:none}
+nav,#navlinks,.brand,.links,.row,footer,.sub{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+nav,section,header,footer,.sub{width:min(1160px,90%);margin:auto}
+nav,.row,footer{justify-content:space-between}
+nav{min-height:80px;padding:14px 0}
+nav a,.sub a{color:var(--ink)}
+nav a:hover,nav a[aria-current]{color:var(--blue)}
+.brand{font-size:19px;letter-spacing:1px;font-weight:800;gap:10px}
+nav button,.sub a{background:#f2f6fd;color:var(--ink);padding:8px 13px}
+nav button:hover,.sub a:hover{background:#e3ecff}
+#menu{display:none}
+main{border-block:1px solid var(--line);background:linear-gradient(155deg,#fff 10%,#edf4ff) top/100% 580px no-repeat}
+header{display:grid;grid-template-columns:1fr 1.06fr;align-items:center;gap:6%;padding:clamp(54px,6vw,90px) 0}
+h1,h2,h3,p{margin:0}
+h1{text-wrap:balance;font-size:clamp(56px,6vw,86px);letter-spacing:-.064em;line-height:1.01;margin:23px 0}
+:lang(ru) h1{font-size:clamp(44px,5vw,71px)}
+p{color:var(--muted);max-width:76ch;margin:12px 0}
+header p{font-size:19px;max-width:43ch}
+.links,.sub{margin-top:26px;gap:14px 23px}
+.eyebrow,.accent{color:var(--blue);font:700 12px/1.5 monospace;letter-spacing:.09em}
+aside{background:#0d203f;color:#c1d1ec;padding:24px 29px;border-radius:16px;box-shadow:0 20px 46px #0f366524;font-size:13px;font-variant-numeric:tabular-nums}
+.row{gap:8px}
+aside b{font:600 14px monospace;letter-spacing:.07em;color:white}
+aside button{background:#193458;font-size:12px;padding:6px 10px;color:#dae7ff}
+aside button[aria-pressed=true]{background:#3562bd;color:white}
+aside small,#stamp{display:block;font-size:13px;margin:6px 0}
+.metric{margin-top:25px}
+strong#value{display:block;font-size:34px;line-height:1.2;color:white;letter-spacing:-.03em}
+#plot{display:block;width:100%;margin:12px 0}
+progress{display:block;width:100%;height:7px;margin:10px 0;accent-color:#74baff}
+section{padding:55px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(29px,3vw,42px);line-height:1.14;letter-spacing:-.042em;margin:10px 0 20px}
+h3{font-size:20px;letter-spacing:-.025em;margin:10px 0}
+.steps,.grid,.about-grid,.nx-network,#scores,.tokenomics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:16px;margin:25px 0}
+.steps{gap:38px;margin-top:35px}
+.steps svg{width:32px;fill:none;stroke:var(--blue);stroke-width:2}
+.card,.nx-node,.nx-core,.agent,#scores div,.address{padding:21px;border:1px solid var(--line);border-radius:10px;background:white}
+#scores{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+#scores div{background:#f4f8ff;padding:14px}
+#scores b,.agent b,.number{display:block;font-size:22px;color:var(--blue)}
+.small,small{font-size:14px;color:var(--muted)}
+aside small{color:#bbcff2}
+.nx-network{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr))}
+.nx-network b{color:var(--blue);margin-right:8px}
+.nx-network small{display:block}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.dot{display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%}
+.donut,.donut div{display:grid;place-content:center;border-radius:50%;text-align:center;margin:auto}
+.donut{width:220px;height:220px;background:conic-gradient(#42d9ff 40%,#13c9a1 40% 55%,#a78bfa 55% 65%,#3988ff 65% 80%,#64748b 80%)}
+.donut div{background:white;width:160px;height:160px;font-size:34px}
+.market-frame{width:100%;height:520px;border:0}
+footer{padding:34px 0;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:940px){
+#menu{display:block;margin-left:auto}
+#navlinks{order:4;width:100%;gap:16px}
+#menu[aria-expanded=false]+#navlinks{display:none}
+nav{gap:8px}
+header{grid-template-columns:1fr;gap:34px}
+header p{max-width:60ch}
+.steps{gap:20px}}
+@media(max-width:550px){
+nav .brand{font-size:15px;gap:5px}
+nav button{font-size:12px;padding:8px}
+header,section{padding:36px 0}
+header p{font-size:17px}
+aside{padding:18px 14px}
+aside button{padding:6px}
+strong#value{font-size:26px}
+.links,.sub{gap:12px}
+h1{font-size:51px}
+.card{padding:16px}}
 </style>
-<link rel="icon" type="image/png" href="file_00000000e61081f4912858a59328b66f.png">
-<link rel="apple-touch-icon" href="file_00000000e61081f4912858a59328b66f.png">
-<style>
-#nx-training-preview{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px 28px;width:min(1100px,92%);margin:24px auto 0;padding:20px 24px;border:1px solid #d5e0f6;border-radius:16px;background:linear-gradient(112deg,#eef6ff,#f7f6ff);color:#14233b}
-#nx-training-preview strong{font-size:20px;letter-spacing:-.4px}
-#nx-training-preview small{display:block;color:#465977;font-size:13px}
-#nx-training-preview .nx-data{flex:1;min-width:min(100%,170px);max-width:320px}
-#nx-training-preview output{display:block;font-weight:650;font-size:15px}
-#nx-training-preview progress{display:block;width:100%;height:8px;accent-color:#345fdc;margin-top:6px}
-nav a[href^="/training/"]{color:#2459c4}
-</style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='35' height='32' viewBox='0 0 36 32' aria-hidden='true'><path fill='%23205be5' d='M1 29V3h6l16 19V3h6v26h-6L7 12v17z'/><path fill='%2365aaff' d='M12 3h7v8zM12 21l7 8h-7z'/></svg>">
 <script defer src="/training/feed.js"></script>
 </head>
 <body>
-
 <nav>
-<div class="brand" style="display:flex;align-items:center;gap:12px"><span class="festive-logo"><img src="file_00000000e61081f4912858a59328b66f.png" alt="NEXXORA AI logo" width="56" height="56" style="object-fit:contain;border-radius:50%"><i class="nx-santa-hat" aria-hidden="true"><i class="nx-santa-pom"></i></i><i class="nx-sparkle nx-sparkle--one" aria-hidden="true"></i><i class="nx-sparkle nx-sparkle--two" aria-hidden="true"></i><i class="nx-sparkle nx-sparkle--three" aria-hidden="true"></i></span> <span style="color:#fff">NE<span>XX</span>ORA AI</span></div>
-<div>
-<a href="#markets" data-ru="Рынки">Markets</a>
+<a class="brand" href="/"><svg width="35" height="32" viewBox="0 0 36 32" aria-hidden="true"><path fill="#205be5" d="M1 29V3h6l16 19V3h6v26h-6L7 12v17z"/><path fill="#65aaff" d="M12 3h7v8zM12 21l7 8h-7z"/></svg> NEXXORA AI</a>
+<button id="menu" aria-expanded="false" aria-controls="navlinks" data-ru="Меню">Menu</button>
+<div id="navlinks">
+<a href="#research" data-ru="Исследования">Research</a>
+<a href="/training/" data-ru="Обучение ИИ">AI training</a>
 <a href="#about" data-ru="О проекте">About</a>
-<a href="#technology" data-ru="Технология">Technology</a>
-<a href="/training/" data-ru="Обучение ИИ">AI Training Live</a>
-<a href="#beta-launch" data-ru="Запуск бета">Beta Launch</a>
-<a href="#live-market" data-ru="Рынок NEXX">Live Market</a>
-<a href="#market-analytics" data-ru="Аналитика">Analytics</a>
-<a href="#tokenomics" data-ru="Токеномика">Tokenomics</a>
-<a href="#security">Security</a>
-<a href="#audit" data-ru="Проверка">Audit results</a>
-<a href="#community-challenge" data-ru="Рождественский конкурс">Christmas Challenge</a>
-<a href="/game/" style="color:#2459c4;display:inline-block;white-space:nowrap" data-ru="Играть в Space Hunter">Play Space Hunter</a>
-<button onclick="language()">EN / RU</button>
+<a href="#tokenomics">NEXX</a>
+<a href="#community" data-ru="Сообщество">Community</a>
 </div>
+<button onclick="language()" aria-label="English / Русский">EN / RU</button>
 </nav>
-
-<header class="hero"><div class="hero-inner"><div><div class="eyebrow" data-ru="ФИНАНСОВЫЕ ИССЛЕДОВАНИЯ · В РАЗРАБОТКЕ">FINANCIAL INTELLIGENCE · IN DEVELOPMENT</div><h1 data-ru="Новый подход к анализу финансовых рынков">A new approach to financial market research.</h1><p data-ru="NEXXORA AI разрабатывает систему из десяти специализированных агентов для анализа различных финансовых рынков на основе ценовых данных, математики и исторических исследований.">NEXXORA AI is developing a ten-agent research system for multiple financial markets, built on raw price data, mathematics and historical research.</p><div class="hero-actions"><a class="btn" href="#technology" data-ru="Технология">Explore technology</a><a class="secondary" href="#beta-launch" data-ru="План запуска">Beta roadmap</a></div></div><div class="hero-panel"><span class="festive-logo"><img class="logo" src="file_00000000e61081f4912858a59328b66f.png" alt="NEXXORA AI"><i class="nx-santa-hat" aria-hidden="true"><i class="nx-santa-pom"></i></i><i class="nx-sparkle nx-sparkle--one" aria-hidden="true"></i><i class="nx-sparkle nx-sparkle--two" aria-hidden="true"></i><i class="nx-sparkle nx-sparkle--three" aria-hidden="true"></i></span><div class="eyebrow">NEXXORA AI</div><div class="hero-metric">10 <span data-ru="агентов в архитектуре">planned agents</span></div><div class="hero-metric">XAU/USD <span data-ru="Первый рынок">Initial research market</span></div><div class="hero-metric">01.02.2027 <span data-ru="Планируемая бета">Target public beta</span></div></div></div></header>
-<aside id="nx-training-preview" aria-label="AI Training Live">
-<div><strong>AI Training Live</strong><small>…</small></div>
-<div class="nx-data"><output>—</output><progress value="0" max="100" aria-label="CORE"></progress></div>
-<a class="btn" href="/training/" data-ru="Ход обучения →">View live training →</a>
+<main>
+<div id="research">
+<header>
+<div>
+<div class="eyebrow" data-ru="ИССЛЕДОВАНИЯ РЫНКА  /  В РАЗРАБОТКЕ">MARKET RESEARCH &nbsp; / &nbsp; IN DEVELOPMENT</div>
+<h1 data-ru="Как меняется цена золота?">How does gold move?</h1>
+<p data-ru="NEXXORA AI анализирует данные XAU/USD и проверяет, повторяются ли ценовые модели на разных временных интервалах.">NEXXORA AI studies historical XAU/USD prices to test which patterns hold up across different time horizons.</p>
+<div class="links"><a class="btn" href="/training/" data-ru="Открыть панель CORE →">Open CORE dashboard →</a><a href="#technology" data-ru="Методика ↓">Our method ↓</a></div>
+</div>
+<aside id="nx-training-preview" aria-label="CORE training"><noscript>Enable JavaScript to view CORE reports.</noscript>
+<div class="row"><b>CORE &nbsp; / &nbsp; XAU/USD</b><button id="refresh" data-ru="Обновить ↻">Refresh ↻</button></div>
+<small>Connecting…</small>
+<div class="row metric"><div><span id="caption">Training samples</span><strong id="value">—</strong></div>
+<div class="switch"><button data-mode="samples" aria-pressed="true" data-ru="Примеры">Samples</button><button data-mode="cycles" aria-pressed="false" data-ru="Циклы">Cycles</button></div></div>
+<svg id="plot" viewBox="0 0 460 142" role="img" aria-label="CORE training history"></svg>
+<div class="row"><span data-ru="Прогресс обучения">Training progress</span><output>—</output></div>
+<progress max="100" value="0" aria-label="CORE"></progress>
 </aside>
-<section id="community-challenge" aria-labelledby="community-challenge-title">
-<div class="card" style="border-color:#28a68a;background:linear-gradient(120deg,#102d2c,#0d1626);padding:clamp(20px,4vw,36px)">
-<div class="eyebrow" style="color:#83edc0" data-ru="ПРИЁМ ЗАЯВОК ОТКРЫТ">APPLICATIONS OPEN</div>
-<h2 id="community-challenge-title" data-ru="Рождественский конкурс NEXXORA">NEXXORA Christmas Challenge</h2>
-<p style="font-size:clamp(28px,6vw,52px);font-weight:900;color:#83edc0;margin:0">1,000,000 NEXX</p>
-<p data-ru="Один победитель, соответствующий условиям конкурса, получит 1 000 000 NEXX в сети Solana после проверки работ. Приём заявок открыт до 10 января 2027 г., 23:59 по времени Латвии.">One eligible winner will receive 1,000,000 NEXX on Solana after review. Applications are open until 10 January 2027, 23:59 Latvia time.</p>
-<p data-ru="X, TikTok, Telegram и YouTube: публикуйте оригинальные обзоры, объяснения, образовательные видео или конструктивные предложения. Критерии оценки: оригинальность 40, качество и точность 30, полезный вклад 30.">X, TikTok, Telegram and YouTube: create original reviews, explainers, educational videos or constructive suggestions. Scoring: originality 40, quality and accuracy 30, useful contribution 30.</p>
-<p data-ru="Покупка токенов, подключение кошелька и оплата не требуются. Победитель должен соответствовать требованиям правил конкурса. Денежная стоимость приза не гарантируется.">No token purchase, wallet connection or payment is required. The winner must meet the eligibility requirements in the contest rules. The prize has no guaranteed cash value.</p>
-<a class="btn" href="https://challenge.nexxora.dev/challenge" data-ru="Подать заявку">Submit application</a>
-<p style="font-size:14px;margin-bottom:0"><a style="color:#91dfff" href="https://challenge.nexxora.dev/application-terms" data-ru="Условия подачи заявки">Application terms</a> · <a style="color:#91dfff" href="mailto:info@nexxora.dev">info@nexxora.dev</a></p>
-</div>
-</section>
-<section id="about" aria-labelledby="about-title">
-<div class="eyebrow" data-ru="О ПРОЕКТЕ">ABOUT THE PROJECT</div>
-<h2 id="about-title" data-ru="Что такое NEXXORA AI?">What is NEXXORA AI?</h2>
-<p class="about-intro" data-ru="NEXXORA AI — независимый проект по разработке инструментов интеллектуального исследования финансовых рынков. Наша цель — сделать сложный анализ ценовых данных более понятным, системным и доступным. Первый исследуемый рынок — золото (XAU/USD).">NEXXORA AI is an independent project developing intelligent financial market research tools. Our goal is to make complex price analysis more accessible, systematic and understandable. Gold (XAU/USD) is our initial research market.</p>
-<div class="about-grid">
-<article class="card"><div class="eyebrow">01 / MISSION</div><h3 data-ru="Наша миссия">Our mission</h3><p data-ru="Помогать пользователям принимать более обоснованные решения на основе данных, а не эмоций, рыночного шума или обещаний прибыли. Мы стремимся проверять гипотезы на исторических данных и открыто сообщать об ограничениях исследований.">Help users make more informed decisions based on evidence rather than emotion, market noise or promises of profit. We aim to test hypotheses against historical data and communicate research limitations openly.</p></article>
-<article class="card"><div class="eyebrow">02 / TECHNOLOGY</div><h3 data-ru="Десять специализированных агентов">Ten specialised agents</h3><p data-ru="Разрабатываемая архитектура объединяет сбор данных, анализ ценовых уровней, математические закономерности, структуру рынка, исторические исследования, новости, ликвидность и контроль рисков. Центральный агент будет объединять результаты для формирования исследовательской оценки, включая возможность воздержаться от сигнала.">The planned architecture combines data collection, price levels, mathematical patterns, market structure, historical research, news, liquidity and risk control. A master agent is intended to combine findings into a research assessment, including the option to withhold a signal.</p></article>
-<article class="card"><div class="eyebrow">03 / ECOSYSTEM</div><h3 data-ru="Почему существует токен NEXX?">Why does the NEXX token exist?</h3><p data-ru="NEXX — токен экосистемы NEXXORA AI в сети Solana. Его планируемая функция — оплата будущих исследовательских услуг и доступа к функциям платформы. Эта функциональность пока не реализована и зависит от разработки, тестирования и применимых правовых требований. Владение токеном не предоставляет долю в проекте или право на прибыль.">NEXX is the ecosystem token of NEXXORA AI on Solana. Its intended role is payment for future research services and access to platform features. This utility is not yet available and depends on development, testing and applicable legal requirements. Holding NEXX does not confer equity or entitlement to project profits.</p><a href="#tokenomics" data-ru="Подробнее о токеномике">Explore tokenomics</a></article>
-<article class="card"><div class="eyebrow">04 / VISION</div><h3 data-ru="Наше видение">Our long-term vision</h3><p data-ru="Создать доступную через браузер платформу финансовых исследований, расширять охват рынков после проверки результатов и развивать экосистему с прозрачными правилами. Приоритет — качество исследований и долгосрочная полезность, а не краткосрочная цена токена.">Build a browser-based financial research platform, expand market coverage after validation, and develop an ecosystem with transparent rules. Our priority is research quality and long-term usefulness, not the short-term token price.</p></article>
-</div><p class="small" data-ru="Проект находится в разработке. Торговая доходность не доказана. Владение NEXX не гарантирует доступ к будущим услугам или финансовую выгоду.">The project is under development. Trading profitability has not been demonstrated. Holding NEXX does not guarantee access to future services or financial benefit.</p>
-</section>
-<section id="markets"><div class="eyebrow" data-ru="ОХВАТ РЫНКОВ">MARKET COVERAGE</div><h2 data-ru="Мультиактивные исследования">Multi-asset market research</h2><p data-ru="Первый рынок для тестирования — XAU/USD. Остальные инструменты входят в план расширения после проверки результатов и получения подходящих данных.">XAU/USD is the initial testing market. Additional instruments are planned for expansion, subject to validation and suitable market data availability.</p><div class="grid"><article class="card"><div class="eyebrow">01 / RESEARCH</div><h3 data-ru="Валютный рынок">Forex</h3><p>EUR/USD · GBP/USD · USD/JPY · USD/CHF</p><p class="small" data-ru="Запланировано">Planned coverage</p></article><article class="card"><div class="eyebrow">02 / RESEARCH</div><h3 data-ru="Драгоценные металлы">Precious metals</h3><p>XAU/USD · XAG/USD</p><p class="small" data-ru="XAU/USD: тестирование; XAG/USD: запланирован">XAU/USD: testing; XAG/USD: planned</p></article><article class="card"><div class="eyebrow">03 / RESEARCH</div><h3 data-ru="Цифровые активы">Digital assets</h3><p>BTC/USD · ETH/USD · SOL/USD</p><p class="small" data-ru="Запланировано">Planned coverage</p></article><article class="card"><div class="eyebrow">04 / RESEARCH</div><h3 data-ru="Фондовые индексы">Equity indices</h3><p>NASDAQ 100 · S&P 500 · DAX 40</p><p class="small" data-ru="Запланировано">Planned coverage</p></article><article class="card"><div class="eyebrow">05 / RESEARCH</div><h3 data-ru="Энергоресурсы">Energy</h3><p>WTI · Brent · Natural gas</p><p class="small" data-ru="Запланировано">Planned coverage</p></article></div></section>
+</header>
 <section id="technology">
-<h2>Intelligence without noise.</h2>
-<p data-ru="NEXXORA AI — исследовательская система в разработке, предназначенная для анализа ценовых уровней, математических закономерностей и исторических рыночных данных.">NEXXORA AI is a research system under development, designed to study price levels, mathematical patterns and historical market behaviour.</p>
-<div class="grid">
-<div class="card"><h3>01 / AI Agents</h3><p>Ten specialised research agents under development.</p></div>
-<div class="card"><h3>02 / Price Research</h3><p>Raw price data, candle structures and mathematical sequences.</p></div>
-<div class="card"><h3>03 / NEXX Utility</h3><p>Planned payment utility for future AI research services.</p></div>
+<div class="eyebrow" data-ru="МЕТОДИКА">RESEARCH METHOD</div>
+<h2 data-ru="Как мы проверяем гипотезы">How we test a pattern</h2>
+<div class="steps">
+<article><svg viewBox="0 0 32 32"><path d="M6 4v24M16 1v24M26 9v22"/><path fill="white" d="M3 9h6v12H3zM13 5h6v10h-6zM23 15h6v10h-6z"/></svg>
+<h3 data-ru="01  История цен">01  Price history</h3><p data-ru="Группируем котировки золота в свечи и отмечаем максимумы, минимумы и изменения направления.">We group gold price ticks into candles and identify highs, lows and changes in direction.</p></article>
+<article><svg viewBox="0 0 32 32"><path d="M2 25l9-12 8 5L30 4M2 30h28M2 3v27"/></svg>
+<h3 data-ru="02  Временные интервалы">02  Time horizons</h3><p data-ru="Сравниваем направление движения через 1, 5, 15, 30, 60, 120 и 240 минут.">We compare what happens next over seven intervals, from one minute to four hours.</p></article>
+<article><svg viewBox="0 0 32 32"><circle cx="14" cy="14" r="11"/><path d="M22 22l8 8M8 14l4 4 8-8"/></svg>
+<h3 data-ru="03  Независимая проверка">03  Validation</h3><p data-ru="Проверяем результаты на отдельных данных. Спред, комиссии и проскальзывание влияют на итог.">We test on separate data and account for spreads, fees and slippage when assessing returns.</p></article>
 </div>
+<a href="#agents" data-ru="Архитектура системы →">Explore the research agents →</a>
 </section>
-
-<section><h2 data-ru="10 исследовательских агентов">10 Research Agents</h2><p data-ru="Архитектура исследовательской системы в разработке. Статусы отражают этапы разработки, а не работу в реальном времени.">Research architecture under development. Statuses indicate development progress, not live operation.</p><div class="nx-network"><svg class="nx-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="50" y1="50" x2="50" y2="11" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="73.78314155840195" y2="20.12426671835986" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="86.43788686145169" y2="43.227721070989716" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="82.04293994002424" y2="69.5" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="62.65474530304975" y2="86.64801221065042" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="37.345254696950256" y2="86.64801221065042" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="17.957060059975767" y2="69.5" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="13.562113138548305" y2="43.22772107098971" vector-effect="non-scaling-stroke"/><line x1="50" y1="50" x2="26.21685844159804" y2="20.124266718359863" vector-effect="non-scaling-stroke"/></svg><div class="nx-core"><b>10</b><strong>MASTER AI</strong><small data-ru="Запланирован">Planned</small></div><div class="nx-node" style="--x:50%;--y:11%"><b>01</b><span data-ru="Сбор данных">Data Collector</span><small data-ru="Прототип испытан">Prototype tested</small></div><div class="nx-node" style="--x:73.78314155840195%;--y:20.12426671835986%"><b>02</b><span data-ru="Ценовые уровни">Price Levels</span><small data-ru="Исторические тесты">Historical testing</small></div><div class="nx-node" style="--x:86.43788686145169%;--y:43.227721070989716%"><b>03</b><span data-ru="Математика">Mathematics</span><small data-ru="Запланирован">Planned</small></div><div class="nx-node" style="--x:82.04293994002424%;--y:69.5%"><b>04</b><span data-ru="Распознавание моделей">Pattern Recognition</span><small data-ru="Запланирован">Planned</small></div><div class="nx-node" style="--x:62.65474530304975%;--y:86.64801221065042%"><b>05</b><span data-ru="Исторический анализ">Historical Research</span><small data-ru="Запланирован">Planned</small></div><div class="nx-node" style="--x:37.345254696950256%;--y:86.64801221065042%"><b>06</b><span data-ru="Структура рынка">Market Structure</span><small data-ru="Запланирован">Planned</small></div><div class="nx-node" style="--x:17.957060059975767%;--y:69.5%"><b>07</b><span data-ru="Анализ новостей">News Intelligence</span><small data-ru="Запланирован">Planned</small></div><div class="nx-node" style="--x:13.562113138548305%;--y:43.22772107098971%"><b>08</b><span data-ru="Анализ ликвидности">Liquidity Analysis</span><small data-ru="Запланирован">Planned</small></div><div class="nx-node" style="--x:26.21685844159804%;--y:20.124266718359863%"><b>09</b><span data-ru="Контроль рисков">Risk Control</span><small data-ru="Запланирован">Planned</small></div></div><p class="small" data-ru="Визуализация архитектуры. Торговая доходность не доказана.">Architecture visualization. Trading profitability has not been demonstrated.</p></section>
+<section id="results"><div class="eyebrow">CORE / XAU/USD</div>
+<h2 data-ru="Точность на обучающих данных">Training accuracy by horizon</h2>
+<p data-ru="Доля верных прогнозов роста или отсутствия роста средней цены между покупкой и продажей на обучающих данных. Прибыльность торговли не доказана.">CORE predicts whether the midpoint price will rise. These percentages show how often it was right during training. Trading profitability has not been demonstrated.</p>
+<small id="stamp"></small>
+<div id="scores"></div>
+</section>
 <section id="beta-launch">
 <div class="card" style="text-align:center;border-color:#5578c9;padding:32px 16px">
 <div class="small accent" data-ru="СКОРО · ПУБЛИЧНАЯ БЕТА">COMING SOON · PUBLIC BETA</div>
@@ -161,6 +159,43 @@ nav a[href^="/training/"]{color:#2459c4}
 </div>
 </section>
 
+
+
+</div>
+<div id="about">
+<div class="sub"><a href="#overview" data-ru="Обзор">Overview</a><a href="#agents" data-ru="Агенты">Research agents</a><a href="#markets" data-ru="Рынки">Markets</a></div>
+<section id="overview" aria-labelledby="about-title">
+<div class="eyebrow" data-ru="О ПРОЕКТЕ">ABOUT THE PROJECT</div>
+<h2 id="about-title" data-ru="Что такое NEXXORA AI?">What is NEXXORA AI?</h2>
+<p class="about-intro" data-ru="NEXXORA AI — независимый проект по разработке инструментов интеллектуального исследования финансовых рынков. Наша цель — сделать сложный анализ ценовых данных более понятным, системным и доступным. Первый исследуемый рынок — золото (XAU/USD).">NEXXORA AI is an independent project developing intelligent financial market research tools. Our goal is to make complex price analysis more accessible, systematic and understandable. Gold (XAU/USD) is our initial research market.</p>
+<div class="about-grid">
+<article class="card"><div class="eyebrow">01 / MISSION</div><h3 data-ru="Наша миссия">Our mission</h3><p data-ru="Помогать пользователям принимать более обоснованные решения на основе данных, а не эмоций, рыночного шума или обещаний прибыли. Мы стремимся проверять гипотезы на исторических данных и открыто сообщать об ограничениях исследований.">Help users make more informed decisions based on evidence rather than emotion, market noise or promises of profit. We aim to test hypotheses against historical data and communicate research limitations openly.</p></article>
+<article class="card"><div class="eyebrow">02 / TECHNOLOGY</div><h3 data-ru="Десять специализированных агентов">Ten specialised agents</h3><p data-ru="Разрабатываемая архитектура объединяет сбор данных, анализ ценовых уровней, математические закономерности, структуру рынка, исторические исследования, новости, ликвидность и контроль рисков. Центральный агент будет объединять результаты для формирования исследовательской оценки, включая возможность воздержаться от сигнала.">The planned architecture combines data collection, price levels, mathematical patterns, market structure, historical research, news, liquidity and risk control. A master agent is intended to combine findings into a research assessment, including the option to withhold a signal.</p></article>
+<article class="card"><div class="eyebrow">03 / ECOSYSTEM</div><h3 data-ru="Почему существует токен NEXX?">Why does the NEXX token exist?</h3><p data-ru="NEXX — токен экосистемы NEXXORA AI в сети Solana. Его планируемая функция — оплата будущих исследовательских услуг и доступа к функциям платформы. Эта функциональность пока не реализована и зависит от разработки, тестирования и применимых правовых требований. Владение токеном не предоставляет долю в проекте или право на прибыль.">NEXX is the ecosystem token of NEXXORA AI on Solana. Its intended role is payment for future research services and access to platform features. This utility is not yet available and depends on development, testing and applicable legal requirements. Holding NEXX does not confer equity or entitlement to project profits.</p><a href="#tokenomics" data-ru="Подробнее о токеномике">Explore tokenomics</a></article>
+<article class="card"><div class="eyebrow">04 / VISION</div><h3 data-ru="Наше видение">Our long-term vision</h3><p data-ru="Создать доступную через браузер платформу финансовых исследований, расширять охват рынков после проверки результатов и развивать экосистему с прозрачными правилами. Приоритет — качество исследований и долгосрочная полезность, а не краткосрочная цена токена.">Build a browser-based financial research platform, expand market coverage after validation, and develop an ecosystem with transparent rules. Our priority is research quality and long-term usefulness, not the short-term token price.</p></article>
+</div><p class="small" data-ru="Проект находится в разработке. Торговая доходность не доказана. Владение NEXX не гарантирует доступ к будущим услугам или финансовую выгоду.">The project is under development. Trading profitability has not been demonstrated. Holding NEXX does not guarantee access to future services or financial benefit.</p>
+</section>
+<section id="agents"><h2 data-ru="10 исследовательских агентов">10 Research Agents</h2><p data-ru="Архитектура исследовательской системы в разработке. Статусы отражают этапы разработки, а не работу в реальном времени.">Research architecture under development. Statuses indicate development progress, not live operation.</p><div class="nx-network"><div class="nx-core"><b>10</b><strong>MASTER AI</strong><small data-ru="Запланирован">Planned</small></div><div class="nx-node"><b>01</b><span data-ru="Сбор данных">Data Collector</span><small data-ru="Прототип испытан">Prototype tested</small></div><div class="nx-node"><b>02</b><span data-ru="Ценовые уровни">Price Levels</span><small data-ru="Исторические тесты">Historical testing</small></div><div class="nx-node"><b>03</b><span data-ru="Математика">Mathematics</span><small data-ru="Запланирован">Planned</small></div><div class="nx-node"><b>04</b><span data-ru="Распознавание моделей">Pattern Recognition</span><small data-ru="Запланирован">Planned</small></div><div class="nx-node"><b>05</b><span data-ru="Исторический анализ">Historical Research</span><small data-ru="Запланирован">Planned</small></div><div class="nx-node"><b>06</b><span data-ru="Структура рынка">Market Structure</span><small data-ru="Запланирован">Planned</small></div><div class="nx-node"><b>07</b><span data-ru="Анализ новостей">News Intelligence</span><small data-ru="Запланирован">Planned</small></div><div class="nx-node"><b>08</b><span data-ru="Анализ ликвидности">Liquidity Analysis</span><small data-ru="Запланирован">Planned</small></div><div class="nx-node"><b>09</b><span data-ru="Контроль рисков">Risk Control</span><small data-ru="Запланирован">Planned</small></div></div><p class="small" data-ru="Визуализация архитектуры. Торговая доходность не доказана.">Architecture visualization. Trading profitability has not been demonstrated.</p></section>
+<section id="markets"><div class="eyebrow" data-ru="ОХВАТ РЫНКОВ">MARKET COVERAGE</div><h2 data-ru="Мультиактивные исследования">Multi-asset market research</h2><p data-ru="Первый рынок для тестирования — XAU/USD. Остальные инструменты входят в план расширения после проверки результатов и получения подходящих данных.">XAU/USD is the initial testing market. Additional instruments are planned for expansion, subject to validation and suitable market data availability.</p><div class="grid"><article class="card"><div class="eyebrow">01 / RESEARCH</div><h3 data-ru="Валютный рынок">Forex</h3><p>EUR/USD · GBP/USD · USD/JPY · USD/CHF</p><p class="small" data-ru="Запланировано">Planned coverage</p></article><article class="card"><div class="eyebrow">02 / RESEARCH</div><h3 data-ru="Драгоценные металлы">Precious metals</h3><p>XAU/USD · XAG/USD</p><p class="small" data-ru="XAU/USD: тестирование; XAG/USD: запланирован">XAU/USD: testing; XAG/USD: planned</p></article><article class="card"><div class="eyebrow">03 / RESEARCH</div><h3 data-ru="Цифровые активы">Digital assets</h3><p>BTC/USD · ETH/USD · SOL/USD</p><p class="small" data-ru="Запланировано">Planned coverage</p></article><article class="card"><div class="eyebrow">04 / RESEARCH</div><h3 data-ru="Фондовые индексы">Equity indices</h3><p>NASDAQ 100 · S&P 500 · DAX 40</p><p class="small" data-ru="Запланировано">Planned coverage</p></article><article class="card"><div class="eyebrow">05 / RESEARCH</div><h3 data-ru="Энергоресурсы">Energy</h3><p>WTI · Brent · Natural gas</p><p class="small" data-ru="Запланировано">Planned coverage</p></article></div></section>
+
+</div>
+<div id="token">
+<div class="sub">
+<a href="#tokenomics" data-ru="Распределение">Allocation</a>
+<a href="#live-market" data-ru="Рынок">Market</a>
+<a href="#market-analytics" data-ru="Аналитика">Analytics</a>
+<a href="#security" data-ru="Безопасность">Security</a>
+<a href="#audit" data-ru="Проверки">Screening</a>
+<a href="#verify" data-ru="Проверить адрес">Verify mint</a>
+</div>
+<section id="tokenomics">
+<h2 data-ru="Токеномика NEXX">NEXX Tokenomics</h2>
+<p data-ru="Снимок Jupiter Lock от 2 декабря 2026 года: 80 000 000 из 100 000 000 NEXX заблокированы в четырёх контрактах; разблокировано и получено 0%.">Jupiter Lock snapshot, December 2, 2026: 80,000,000 of 100,000,000 NEXX locked across four contracts; 0% unlocked and claimed.</p>
+<div class="tokenomics"><div class="donut" role="img" aria-label="80 percent locked, 20 percent outside these locks"><div>80%<span class="small" data-ru="Заблокировано">Locked</span></div></div><div class="legend"><div class="item"><span><i class="dot" style="background:#42d9ff"></i><span data-ru="Долгосрочный резерв">Long-term reserve</span></span><b>40%</b></div><div class="item"><span><i class="dot" style="background:#13c9a1"></i><span data-ru="Фонд развития">Development fund</span></span><b>15%</b></div><div class="item"><span><i class="dot" style="background:#a78bfa"></i><span data-ru="Фонд основателей">Founders fund</span></span><b>10%</b></div><div class="item"><span><i class="dot" style="background:#3988ff"></i><span data-ru="Стратегический резерв">Strategic treasury reserve</span></span><b>15%</b></div><div class="item"><span><i class="dot" style="background:#64748b"></i><span data-ru="Вне этих четырёх контрактов">Not locked in these four contracts</span></span><b>20%</b></div></div></div>
+<h3 data-ru="График разблокировки">Vesting schedule</h3><div class="grid"><div class="card" style="border-top:3px solid #42d9ff"><div class="number">40M NEXX</div><h3 data-ru="Долгосрочный резерв">Long-term reserve</h3><p data-ru="25 ноября 2031 — 40 млн единовременно">25 Nov 2031 — 40M at cliff</p></div><div class="card" style="border-top:3px solid #13c9a1"><div class="number">15M NEXX</div><h3 data-ru="Фонд развития">Development fund</h3><p data-ru="625 000 ежемесячно; с 27 декабря 2026 до 26 ноября 2028">625,000 monthly; first Dec 27, 2026; ends Nov 26, 2028</p></div><div class="card" style="border-top:3px solid #a78bfa"><div class="number">10M NEXX</div><h3 data-ru="Фонд основателей">Founders fund</h3><p data-ru="625 000 ежеквартально; с 26 февраля 2027 до 26 ноября 2030">625,000 quarterly; first Feb 26, 2027; ends Nov 26, 2030</p></div><div class="card" style="border-top:3px solid #3988ff"><div class="number">15M NEXX</div><h3 data-ru="Стратегический резерв">Strategic treasury reserve</h3><p data-ru="625 000 ежемесячно; с 2 января 2027 до 2 декабря 2028">625,000 monthly; first Jan 2, 2027; ends Dec 2, 2028</p></div></div>
+<p class="small" data-ru="Данные предоставлены проектом на указанную дату, не обновляются автоматически. Разблокировка не означает продажу. Остальные 20% не равны оборотному предложению или ликвидности.">Project-reported snapshot, not automatically updated. Unlocking does not imply selling. The remaining 20% is not equivalent to circulating supply or liquidity.</p>
+<div class="links"><a href="https://lock.jup.ag/" data-ru="Проверить в Jupiter Lock">Verify in Jupiter Lock</a><a href="https://solscan.io/token/CqFXY3ZCfQLZxV1or1vpbTTPbRaVYNtCtT8TSLXQvC8F#holders" data-ru="Держатели NEXX в Solscan">NEXX holders on Solscan</a></div>
+</section>
 
 <section>
 <div class="grid">
@@ -181,15 +216,6 @@ nav a[href^="/training/"]{color:#2459c4}
 
 <section id="market-analytics"><h2 data-ru="Рынок и аналитика NEXX">NEXX Market &amp; Analytics</h2><p data-ru="Независимые сторонние ресурсы. Доступность данных и обмена может различаться; ссылки не означают листинг, проверку или партнёрство.">Independent third-party resources. Data and swap availability may vary; links do not imply listing, verification or partnership.</p><div class="grid"><div class="card"><h3 data-ru="Аналитика рынка">Market Analytics</h3><div class="links"><a href="https://birdeye.so/token/CqFXY3ZCfQLZxV1or1vpbTTPbRaVYNtCtT8TSLXQvC8F?chain=solana" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗ </span>Birdeye</a><a href="https://www.geckoterminal.com/solana/pools/eednodxrynxaqpnwnvmbtrzg8g8sq5bkqtdhh5or8bht" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗ </span>GeckoTerminal</a><a href="https://dexscreener.com/solana/eednodxrynxaqpnwnvmbtrzg8g8sq5bkqtdhh5or8bht" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗ </span>DEX Screener</a><a href="https://www.dextools.io/app/en/solana/pair-explorer/eednodxrynxaqpnwnvmbtrzg8g8sq5bkqtdhh5or8bht" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗ </span>DEXTools</a><a href="https://gmgn.ai/sol/token/CqFXY3ZCfQLZxV1or1vpbTTPbRaVYNtCtT8TSLXQvC8F" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗ </span>GMGN</a><a href="https://www.moonshot.cards/tokens/CqFXY3ZCfQLZxV1or1vpbTTPbRaVYNtCtT8TSLXQvC8F" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗ </span>Moonshot Cards</a><a href="https://www.solanaterminal.com/solana/token/token/CqFXY3ZCfQLZxV1or1vpbTTPbRaVYNtCtT8TSLXQvC8F" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗ </span>SolanaTerminal</a><a href="https://dxttools.trade/token/solana/CqFXY3ZCfQLZxV1or1vpbTTPbRaVYNtCtT8TSLXQvC8F" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗ </span>DXT Tools</a><a href="https://www.puffet.capital/coin/solana%3ACqFXY3ZCfQLZxV1or1vpbTTPbRaVYNtCtT8TSLXQvC8F" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗ </span>Puffet Capital</a></div></div><div class="card"><h3 data-ru="Безопасность и прозрачность">Security &amp; Transparency</h3><div class="links"><a href="https://solscan.io/token/CqFXY3ZCfQLZxV1or1vpbTTPbRaVYNtCtT8TSLXQvC8F" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗ </span>Solscan</a><a href="https://app.bubblemaps.io/sol/token/CqFXY3ZCfQLZxV1or1vpbTTPbRaVYNtCtT8TSLXQvC8F" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗ </span>Bubblemaps</a><a href="https://dexpion.com/en/token/solana/CqFXY3ZCfQLZxV1or1vpbTTPbRaVYNtCtT8TSLXQvC8F/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗ </span>Dexpion</a><a href="https://app.dedge.pro/t/CqFXY3ZCfQLZxV1or1vpbTTPbRaVYNtCtT8TSLXQvC8F" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗ </span>dEdge</a></div></div><div class="card"><h3 data-ru="Обмен">Trading</h3><div class="links"><a href="https://jup.ag/swap/SOL-CqFXY3ZCfQLZxV1or1vpbTTPbRaVYNtCtT8TSLXQvC8F" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗ </span>Jupiter</a><a href="https://raydium.io/swap/?inputMint=sol&amp;outputMint=CqFXY3ZCfQLZxV1or1vpbTTPbRaVYNtCtT8TSLXQvC8F" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗ </span>Raydium</a><a href="https://www.mintme.com/token/NEXX" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗ </span>MintMe (CEX)</a></div></div></div><p class="small" data-ru="Всегда проверяйте официальный адрес токена. См. раздел о рисках ниже.">Always verify the official mint address. See the risk disclosure below.</p></section>
 
-
-<section id="tokenomics">
-<h2 data-ru="Токеномика NEXX">NEXX Tokenomics</h2>
-<p data-ru="Снимок Jupiter Lock от 2 декабря 2026 года: 80 000 000 из 100 000 000 NEXX заблокированы в четырёх контрактах; разблокировано и получено 0%.">Jupiter Lock snapshot, December 2, 2026: 80,000,000 of 100,000,000 NEXX locked across four contracts; 0% unlocked and claimed.</p>
-<div class="tokenomics"><div class="donut" role="img" aria-label="80 percent locked, 20 percent outside these locks"><div>80%<span class="small" data-ru="Заблокировано">Locked</span></div></div><div class="legend"><div class="item"><span><i class="dot" style="background:#42d9ff"></i><span data-ru="Долгосрочный резерв">Long-term reserve</span></span><b>40%</b></div><div class="item"><span><i class="dot" style="background:#13c9a1"></i><span data-ru="Фонд развития">Development fund</span></span><b>15%</b></div><div class="item"><span><i class="dot" style="background:#a78bfa"></i><span data-ru="Фонд основателей">Founders fund</span></span><b>10%</b></div><div class="item"><span><i class="dot" style="background:#3988ff"></i><span data-ru="Стратегический резерв">Strategic treasury reserve</span></span><b>15%</b></div><div class="item"><span><i class="dot" style="background:#64748b"></i><span data-ru="Вне этих четырёх контрактов">Not locked in these four contracts</span></span><b>20%</b></div></div></div>
-<h3 data-ru="График разблокировки">Vesting schedule</h3><div class="grid"><div class="card" style="border-top:3px solid #42d9ff"><div class="number">40M NEXX</div><h3 data-ru="Долгосрочный резерв">Long-term reserve</h3><p data-ru="25 ноября 2031 — 40 млн единовременно">25 Nov 2031 — 40M at cliff</p></div><div class="card" style="border-top:3px solid #13c9a1"><div class="number">15M NEXX</div><h3 data-ru="Фонд развития">Development fund</h3><p data-ru="625 000 ежемесячно; с 27 декабря 2026 до 26 ноября 2028">625,000 monthly; first Dec 27, 2026; ends Nov 26, 2028</p></div><div class="card" style="border-top:3px solid #a78bfa"><div class="number">10M NEXX</div><h3 data-ru="Фонд основателей">Founders fund</h3><p data-ru="625 000 ежеквартально; с 26 февраля 2027 до 26 ноября 2030">625,000 quarterly; first Feb 26, 2027; ends Nov 26, 2030</p></div><div class="card" style="border-top:3px solid #3988ff"><div class="number">15M NEXX</div><h3 data-ru="Стратегический резерв">Strategic treasury reserve</h3><p data-ru="625 000 ежемесячно; с 2 января 2027 до 2 декабря 2028">625,000 monthly; first Jan 2, 2027; ends Dec 2, 2028</p></div></div>
-<p class="small" data-ru="Данные предоставлены проектом на указанную дату, не обновляются автоматически. Разблокировка не означает продажу. Остальные 20% не равны оборотному предложению или ликвидности.">Project-reported snapshot, not automatically updated. Unlocking does not imply selling. The remaining 20% is not equivalent to circulating supply or liquidity.</p>
-<div class="links"><a href="https://lock.jup.ag/" data-ru="Проверить в Jupiter Lock">Verify in Jupiter Lock</a><a href="https://solscan.io/token/CqFXY3ZCfQLZxV1or1vpbTTPbRaVYNtCtT8TSLXQvC8F#holders" data-ru="Держатели NEXX в Solscan">NEXX holders on Solscan</a></div>
-</section>
 
 <section id="security">
 <h2>Transparency by design.</h2>
@@ -223,7 +249,7 @@ nav a[href^="/training/"]{color:#2459c4}
 <div class="links"><a href="https://solscan.io/token/CqFXY3ZCfQLZxV1or1vpbTTPbRaVYNtCtT8TSLXQvC8F#holders">Solscan holders</a><a href="https://dexscreener.com/solana/eednodxrynxaqpnwnvmbtrzg8g8sq5bkqtdhh5or8bht">DEX Screener</a></div>
 </section>
 
-<section>
+<section id="verify">
 <h2>Verify on blockchain</h2>
 <p>Official NEXX mint address:</p>
 <div class="address" id="mint">CqFXY3ZCfQLZxV1or1vpbTTPbRaVYNtCtT8TSLXQvC8F</div>
@@ -242,6 +268,26 @@ nav a[href^="/training/"]{color:#2459c4}
 </div>
 </section>
 
+
+</div>
+<div id="community">
+<section><div class="eyebrow">NEXXORA AI</div>
+<h2 data-ru="Сообщество">Community</h2>
+<div class="links"><a href="#community-challenge" data-ru="Конкурс">Christmas Challenge ↓</a><a href="/game/" data-ru="Играть в Space Hunter →">Play Space Hunter →</a><a href="mailto:info@nexxora.dev">info@nexxora.dev</a></div>
+</section>
+<section id="community-challenge" aria-labelledby="community-challenge-title">
+<div class="card">
+<div class="eyebrow" data-ru="ПРИЁМ ЗАЯВОК ОТКРЫТ">APPLICATIONS OPEN</div>
+<h2 id="community-challenge-title" data-ru="Рождественский конкурс NEXXORA">NEXXORA Christmas Challenge</h2>
+<p>1,000,000 NEXX</p>
+<p data-ru="Один победитель, соответствующий условиям конкурса, получит 1 000 000 NEXX в сети Solana после проверки работ. Приём заявок открыт до 10 января 2027 г., 23:59 по времени Латвии.">One eligible winner will receive 1,000,000 NEXX on Solana after review. Applications are open until 10 January 2027, 23:59 Latvia time.</p>
+<p data-ru="X, TikTok, Telegram и YouTube: публикуйте оригинальные обзоры, объяснения, образовательные видео или конструктивные предложения. Критерии оценки: оригинальность 40, качество и точность 30, полезный вклад 30.">X, TikTok, Telegram and YouTube: create original reviews, explainers, educational videos or constructive suggestions. Scoring: originality 40, quality and accuracy 30, useful contribution 30.</p>
+<p data-ru="Покупка токенов, подключение кошелька и оплата не требуются. Победитель должен соответствовать требованиям правил конкурса. Денежная стоимость приза не гарантируется.">No token purchase, wallet connection or payment is required. The winner must meet the eligibility requirements in the contest rules. The prize has no guaranteed cash value.</p>
+<a class="btn" href="https://challenge.nexxora.dev/challenge" data-ru="Подать заявку">Submit application</a>
+<p><a href="https://challenge.nexxora.dev/application-terms" data-ru="Условия подачи заявки">Application terms</a> · <a href="mailto:info@nexxora.dev">info@nexxora.dev</a></p>
+</div>
+</section>
+</div>
 <section>
 <div class="card">
 <h3>Risk disclosure</h3>
@@ -249,19 +295,97 @@ nav a[href^="/training/"]{color:#2459c4}
 </div>
 </section>
 
-<footer>
-<div style="margin:0 auto 20px;padding:14px;max-width:320px;border:1px solid #18586a;border-radius:12px;background:#0b1524;text-align:center">
-<div style="color:#91dfff;letter-spacing:1px;margin-bottom:9px" data-ru="Просмотры сайта">Total Website Views</div>
+
+</main>
+<footer><b>NEXXORA AI © 2026</b><a href="#beta-launch" data-ru="Запуск бета">Beta launch</a><a href="#security" data-ru="Безопасность">Security</a><a href="mailto:info@nexxora.dev">info@nexxora.dev</a>
+<div style="text-align:center">
+<div style="color:#50617a;margin-bottom:4px" data-ru="Просмотры сайта">Total Website Views</div>
 <img src="https://hits.sh/nexxora.dev.svg?style=for-the-badge&amp;label=VIEWS&amp;color=13c9a1" alt="Website view counter" referrerpolicy="no-referrer" style="height:28px;max-width:100%" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
 <span hidden data-ru="Счётчик временно недоступен">Counter temporarily unavailable</span>
 <div id="view-date-range" style="font-size:11px;margin-top:8px;opacity:.75"></div>
 </div>
-NEXXORA AI © 2026<br>
-Intelligence. Transparency. Future.<br>
-<a href="mailto:info@nexxora.dev" style="color:#91dfff">info@nexxora.dev</a>
 </footer>
 
 <script>
+const byId=id=>document.getElementById(id);
+if(Date.now()>=Date.parse('2027-01-11T00:00:00+02:00')){
+  const contest=byId('community-challenge');
+  const label=contest.querySelector('.eyebrow');
+  label.textContent='APPLICATIONS CLOSED';
+  label.dataset.ru='ПРИЁМ ЗАЯВОК ЗАВЕРШЁН';
+  contest.querySelector('.btn').hidden=true;
+  const terms=contest.querySelectorAll('p')[1];
+  terms.textContent='Applications closed on 10 January 2027 at 23:59 Latvia time. See the terms for prize and eligibility details.';
+  terms.dataset.ru='Приём заявок завершён 10 января 2027 года в 23:59 по времени Латвии. Подробности указаны в правилах.';
+}
+const menu=byId('menu');
+menu.onclick=()=>menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded')!=='true');
+document.querySelector('nav').addEventListener('click',e=>{
+  if(e.target.closest('a'))menu.setAttribute('aria-expanded','false');
+});
+function route(){
+  const target=byId(location.hash.slice(1));
+  const page=target?.closest('main > div')||byId('research');
+  for(const node of document.querySelectorAll('main > div'))node.hidden=node!==page;
+  for(const link of document.querySelectorAll('#navlinks a')){
+    link.removeAttribute('aria-current');
+    if(link.hash==='#'+(page.id==='token'?'tokenomics':page.id))link.setAttribute('aria-current','page');
+  }
+  if(!target||target===page||target.id==='tokenomics')window.scrollTo(0,0);
+  else target.scrollIntoView();
+}
+window.addEventListener('hashchange',route);
+route();
+let mode='samples',feed;
+const list=x=>Array.isArray(x)?x.slice(-1200):[];
+function render(){
+  if(!feed)return;
+  const {s,ru}=feed,{count}=NXFeed,t=(en,rus)=>ru?rus:en;
+  const fmt=n=>count(n)?n.toLocaleString(ru?'ru':'en'):'—';
+  byId('caption').textContent=mode==='samples'?t('Training samples','Учебные примеры'):t('Training cycles','Циклы обучения');
+  byId('value').textContent=fmt(s?.[mode]);
+  const plot=byId('plot'),scores=byId('scores');
+  plot.replaceChildren();scores.replaceChildren();
+  const status=document.querySelector('aside small');
+  if(feed.state==='OFFLINE' && s){
+    status.textContent=t('Saved report · Live feed offline','Сохранённый отчёт · Нет связи')+' · '+feed.date+' (Riga)';
+  }
+  byId('stamp').textContent=status.textContent;
+  function draw(name,attrs,label=''){
+    const node=document.createElementNS(plot.namespaceURI,name);
+    for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+    node.textContent=label;plot.append(node);
+  }
+  const pts=list(s?.history).filter(p=>count(p?.[mode])&&count(p.completed));
+  if(pts.length>1){
+    const peak=Math.max(1,...pts.map(p=>p[mode]));
+    const bar=460/pts.length;
+    for(const y of [6,41,76,111])draw('path',{d:'M0 '+y+'h460',stroke:'#284263'});
+    pts.forEach((p,i)=>{
+      const height=p[mode]/peak*105;
+      draw('rect',{x:i*bar,y:111-height,width:bar*.77,height,rx:1,fill:i===pts.length-1?'#a2edff':'#639dff'});
+    });
+    for(const [x,anchor,p] of [[0,'start',pts[0]],[460,'end',pts.at(-1)]]){
+      draw('text',{x,y:135,'text-anchor':anchor,fill:'#c4d6f1','font-size':16},t('Month ','Месяц ')+fmt(p.completed));
+    }
+  }else draw('text',{x:0,y:75,fill:'white'},t('No history available','Нет данных'));
+  for(const h of list(s?.horizons)){
+    const a=h?.training?.accuracy;
+    if(!count(h?.minutes)||!count(h.training?.evaluated)||!h.training.evaluated||!Number.isFinite(a)||a<0||a>100)continue;
+    const div=document.createElement('div'),b=document.createElement('b');
+    div.textContent=fmt(h.minutes)+t(' min',' мин');
+    b.textContent=a.toLocaleString(ru?'ru':'en',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
+    div.append(b);scores.append(div);
+  }
+  if(!scores.childElementCount)scores.textContent=t('No training results available.','Результаты недоступны.');
+}
+window.addEventListener('nx:feed',event=>{feed=event.detail;render()});
+byId('refresh').onclick=e=>NXFeed.refresh(e);
+for(const button of document.querySelectorAll('[data-mode]'))button.onclick=()=>{
+  mode=button.dataset.mode;
+  for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b===button);
+  render();
+};
 let russian=false;
 function updateBetaCountdown(){
 const remaining=Math.max(0,Math.floor((Date.parse('2027-02-01T00:00:00+02:00')-Date.now())/1000));
@@ -289,3 +413,4 @@ updateViewDateRange();
 </script>
 </body>
 </html>
+
