@@ -70,6 +70,12 @@ aside small{color:#bbcff2}
 .market-frame{width:100%;height:520px;border:0}
 footer{padding:34px 0;font-size:14px}
 [hidden]{display:none!important}
+.trial-link{display:inline-flex;align-items:center;gap:9px;max-width:100%;margin-top:8px;padding:8px 13px;background:#eef5ff;color:#154cbf;border-radius:8px;font-size:15px}
+.trial-link svg{flex:none}
+.trial-link:hover,.trial-link:focus-visible{background:#dfecff}
+#beta-launch p{margin-inline:auto}
+#beta-launch .trial-offer{color:var(--ink);font-size:clamp(20px,2vw,26px);font-weight:700;line-height:1.28;margin:0 auto 24px}
+#beta-launch .trial-offer span{color:var(--blue)}
 @media(max-width:940px){
 #menu{display:block;margin-left:auto}
 #navlinks{order:4;width:100%;gap:16px}
@@ -114,6 +120,7 @@ h1{font-size:51px}
 <div class="eyebrow" data-ru="ИССЛЕДОВАНИЯ РЫНКА  /  В РАЗРАБОТКЕ">MARKET RESEARCH &nbsp; / &nbsp; IN DEVELOPMENT</div>
 <h1 data-ru="Как меняется цена золота?">How does gold move?</h1>
 <p data-ru="NEXXORA AI анализирует данные XAU/USD и проверяет, повторяются ли ценовые модели на разных временных интервалах.">NEXXORA AI studies historical XAU/USD prices to test which patterns hold up across different time horizons.</p>
+<a class="trial-link" href="#beta-launch"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg><span data-ru="Открытая бета · Первые 30 дней бесплатно">Public beta · First 30 days free</span></a>
 <div class="links"><a class="btn" href="/training/" data-ru="Открыть панель CORE →">Open CORE dashboard →</a><a href="#technology" data-ru="Методика ↓">Our method ↓</a></div>
 </div>
 <aside id="nx-training-preview" aria-label="CORE training"><noscript>Enable JavaScript to view CORE reports.</noscript>
@@ -149,6 +156,7 @@ h1{font-size:51px}
 <div class="card" style="text-align:center;border-color:#5578c9;padding:32px 16px">
 <div class="small accent" data-ru="СКОРО · ПУБЛИЧНАЯ БЕТА">COMING SOON · PUBLIC BETA</div>
 <h2 data-ru="NEXXORA AI — интеллектуальный анализ рынка">NEXXORA AI — Intelligent Market Analysis</h2>
+<p class="trial-offer"><span data-ru="Первые 30 дней бесплатно">First 30 days free</span></p>
 <div class="small" data-ru="Планируемая дата запуска">Target beta launch</div>
 <div class="number" data-ru="1 февраля 2027">1 February 2027</div>
 <div class="grid" style="margin:24px auto;max-width:760px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))">
